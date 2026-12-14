@@ -825,6 +825,28 @@ changed files, sources, unresolved launch gates and required legal review.
 | `/agreements` | Find the terms and privacy documents governing Antbuildz AI | View Terms | Project-original Antbuildz AI legal suite | Source-rendered AI-only hub linking Terms of Service, Privacy Policy, Data Processing Addendum and Acceptable Use Policy. Cookies are incorporated into Privacy and the old Cookie URL redirects there. Antbuildz Pte. Ltd., UEN 202007699D; contact help@antbuildz.ai. Operational/legal launch checks remain open in LEGAL-IMPLEMENTATION-REVIEW.md |
 
 
+### Console account profile · 14 December 2026
+
+Fidelity mode using the signed-in Console Settings, Agent Setup and Billing
+views on 14 December. One Account entry opens Profile at
+`/ai-agent-console?tab=settings#profile`. The adjacent Settings tab retains
+`/ai-agent-console?tab=settings` with Sign-in and security, Email Alerts and Team
+Permissions. More settings retains the local plan, additional alerts and
+Chat Interface. The two icon tabs follow the Agent Setup pattern.
+
+Profile groups personal details and company information, including the office
+address and country. Its Change password shortcut opens the same preview
+as Settings. The sign-in email is read-only. Email Alerts holds additional
+recipients. The profile and recipient forms save independently and retain
+drafts when switching tabs. The anonymous preview
+stores sample changes in this browser only, separately from the protected
+dashboard and the agent’s Company Profile. It sends no notifications and
+collects no passwords or banking information.
+
+Compared at 1573×913 and inspected at 1024×850 and 390×844. Checked width
+at 320px, expanded and collapsed navigation, mobile drawer, keyboard tabs,
+validation, draft retention, saving, cancelling, direct links and reloads.
+
 Console design QA — 27 October 2026: Audit → System standardisation now applies
 the source-owned `--console-*` foundations to typography, neutral colours,
 button roles, fields, tabs, cards, table text, focus and mobile controls. The

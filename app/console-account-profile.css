@@ -1,0 +1,226 @@
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('/fonts/ibm-plex-sans/latin-variable.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* Account replaces the separate Settings shortcut. Keep the copied router's action mounted. */
+#root .exact-ai-console aside:has([data-console-account]) [data-tutorial-target="nav-settings"] { display: none; }
+
+/* Only the Account view uses the live Console's typography and colours. */
+#root [data-console-system] .bright-shell:has(main:not(.company-profile-open) .console-account) {
+  --console-font-body: 'IBM Plex Sans', -apple-system, system-ui, 'Segoe UI', sans-serif;
+  --console-font-heading: var(--console-font-body);
+  --font-body: var(--console-font-body);
+  --font-heading: var(--console-font-heading);
+  --console-ink: #171c26;
+  --console-body: #656c7b;
+  --console-muted: #656c7b;
+  --console-line: #e4e0dd;
+  --console-surface: #fdfcfc;
+  --console-canvas: #f8f7f7;
+  --console-soft: #f4f2f1;
+  --console-primary: #dc2828;
+  --console-primary-hover: #c62424;
+  --console-radius-card: 8px;
+  --console-radius-control: 6px;
+  --console-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+  font-family: var(--console-font-body);
+  color: var(--console-ink);
+  background: radial-gradient(circle at 20% 80%, rgb(43 48 59 / 3%), transparent 50%),
+    radial-gradient(circle at 80% 20%, rgb(147 128 108 / 2%), transparent 50%), var(--console-soft);
+
+  .bright-topbar + div { padding-top: 0; }
+  main [data-console-button="primary"] { color: white; }
+  .dashboard-content { padding: 32px; max-width: 1760px; height: auto; }
+  .dashboard-page-frame > div:has(> .console-account) { max-width: 1152px; margin-inline: auto; overflow-anchor: none; }
+  .bright-topbar img[alt^="Antbuildz"] { content: url('/images/console-antbuildz-ai.png'); height: 26px; }
+  aside {
+    background: radial-gradient(circle at 0 0, #fffcf4d1, #fffcf438 30%, transparent 55%),
+      linear-gradient(#fdfcfb, #fbfaff, #f8f9fd) !important;
+    box-shadow: 5px 0 24px rgb(30 41 59 / 3.5%);
+  }
+  aside > div:first-child { justify-content: center; }
+  aside [aria-label="Return to Antbuildz website"] { align-items: center; }
+  aside [aria-label="Return to Antbuildz website"] img {
+    content: url('/images/console-antbuildz-ai.png');
+    width: 154px; max-width: 100%; height: 37px;
+  }
+  aside [aria-label="Return to Antbuildz website"] span { text-transform: none; font-size: 10px; letter-spacing: .06em; }
+  aside [data-console-account][aria-current="page"] {
+    font-weight: 700;
+    color: #0f172a;
+    border-radius: 12px;
+    background: linear-gradient(90deg, rgb(255 224 138 / 68%), rgb(255 237 197 / 56%));
+    box-shadow: inset 3px 0 rgb(251 178 52 / 90%), 0 12px 22px -20px rgb(146 97 16 / 45%);
+  }
+  > button[aria-label="Open quick Test Agent"]:not([title]) {
+    min-height: 44px; padding: 8px 24px; border: 0; background: var(--console-surface);
+  }
+  > button[aria-label="Open quick Test Agent"] svg { color: var(--console-primary); }
+  @media (min-width: 1024px) and (pointer: fine) {
+    aside nav :is(.bright-nav-item, .bright-nav-item-active) { font-size: 12px; min-height: 30px; padding: 6px 16px; gap: 10px; }
+    aside nav p { font-size: 10px; }
+    aside nav { padding-inline: 16px; }
+  }
+  @media (max-width: 1023px) {
+    .dashboard-content { padding: 24px; }
+    /* Dock both shortcuts in the header so they never cover form controls. */
+    > button:is([title="Test Agent"], [aria-label="Replay console tutorial"]) {
+      top: 6px; right: 12px; bottom: auto; box-shadow: none;
+      border: 1px solid var(--console-line); background: var(--console-surface);
+    }
+    > button[aria-label="Replay console tutorial"] { right: 64px; }
+  }
+  @media (max-width: 369px) {
+    .bright-topbar span { display: none; }
+    .bright-topbar h1 { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; }
+  }
+  @media (max-width: 480px) {
+    .dashboard-content { padding-inline: 16px; }
+  }
+}
+
+/* Keep the older preview's Plan & Usage and Chat Interface accessible. */
+#root .console-account:has(#account-profile:not([hidden])) ~ *,
+#root .console-account:has(.account-more[aria-expanded="false"]) + [role="tablist"],
+#root .console-account:has(.account-more[aria-expanded="false"]) + [role="tablist"] + div > .glass-card:first-child,
+#root .console-account:has(.account-more[aria-expanded="false"]) ~ div div:has(> #notif-new) ~ div:has(> [role="switch"]) {
+  display: none;
+}
+#root [data-console-system] main .console-account {
+  max-width: 896px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px;
+  overflow-wrap: anywhere;
+  font: 400 16px/24px var(--console-font-body);
+
+  & ~ div > .glass-card, .account-card {
+    border: 1px solid rgb(228 224 221 / 60%);
+    border-radius: var(--console-radius-card);
+    box-shadow: var(--console-shadow);
+    padding: 24px;
+    background: var(--console-surface);
+  }
+  & ~ div > .glass-card h2, h2, h3 { font: 600 16px/24px var(--console-font-body); letter-spacing: normal; }
+  & ~ div > .glass-card label, label { font: 500 14px/20px var(--console-font-body); }
+  .account-title { grid-column: 1 / -1; }
+  .account-title h2 { font-size: 24px; line-height: 32px; font-weight: 700; }
+  .account-title p { margin-top: 4px; color: var(--console-muted); }
+  .account-navigation, [role="tabpanel"] { grid-column: 1 / -1; }
+  .account-navigation { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .account-tabs[role="tablist"] {
+    display: inline-flex; align-items: center; min-height: 40px; padding: 4px;
+    background: #f0eeed; border-radius: 6px;
+  }
+  .account-tabs [role="tab"] {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 6px 16px;
+    min-height: 32px; font-size: 14px; font-weight: 500; line-height: 20px;
+    color: var(--console-muted); border-radius: 4px;
+  }
+  .account-tabs svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .account-tabs [role="tab"]:hover { color: var(--console-ink); }
+  .account-tabs [role="tab"][aria-selected="true"] {
+    background: var(--console-canvas); color: var(--console-ink); box-shadow: var(--console-shadow);
+  }
+  #account-settings, & + [role="tablist"] + div:has(#notif-new) { max-width: 896px; }
+  .account-more { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: var(--console-muted); }
+  .account-more:hover { color: var(--console-ink); }
+  .account-summary { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; }
+  .account-avatar {
+    display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
+    overflow: hidden; color: var(--console-primary); background: rgb(220 40 40 / 10%); font-size: 18px; font-weight: 700;
+  }
+  .account-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .account-summary p { color: var(--console-muted); font-size: 14px; line-height: 20px; }
+  small, .account-note, .account-security p { display: block; color: var(--console-muted); font-size: 12px; line-height: 20px; }
+  .account-quick-actions, .account-signin { display: flex; align-items: center; gap: 12px; }
+  .account-signin { justify-content: space-between; font-size: 14px; line-height: 20px; }
+  .account-signin strong { font-weight: 500; }
+  .account-signin p { font-size: 14px; margin-top: 4px; }
+  #account-password { border-top: 1px solid var(--console-line); margin-top: 20px; padding-top: 16px; }
+  .security-fields { display: grid; gap: 16px; margin-top: 16px; }
+  .security-fields > div > span { font-size: 14px; font-weight: 500; }
+  .security-fields small { line-height: 16px; margin-top: 6px; }
+  .security-fields button { justify-self: end; }
+  .security-preview-field {
+    display: flex; align-items: center; justify-content: end; margin-top: 6px;
+    padding-inline: 14px; color: var(--console-muted); height: 40px;
+    border-radius: var(--console-radius-control); border: 1px solid var(--console-line); background: var(--console-canvas);
+  }
+  [data-console-button], & ~ div .account-copies [data-console-button] {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 40px; padding: 8px 24px; border-radius: var(--console-radius-control);
+    font: 500 14px/20px var(--console-font-body);
+  }
+  [role="status"] { color: var(--console-success); }
+  [role="alert"] { color: var(--console-danger); font-size: 14px; }
+  .account-editor { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
+  .account-note { margin-top: -12px; }
+  .account-card h3 {
+    display: flex; align-items: center; gap: 8px;
+    padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--console-line);
+  }
+  .account-card h3 svg {
+    width: 18px; height: 18px; fill: none; stroke: var(--console-muted);
+    stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round;
+  }
+  & ~ div .account-copies {
+    padding-top: 16px;
+    border-top: 1px solid var(--console-line);
+    h3 { font: 500 14px/20px var(--console-font-body); letter-spacing: normal; }
+    p { margin-top: 4px; font-size: 12px; line-height: 20px; color: var(--console-muted); }
+    [role="alert"] { color: var(--console-danger); }
+    [role="status"] { color: var(--console-success); }
+    .account-fields { margin-top: 16px; }
+    .account-copy-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  }
+  .account-fields, & ~ div .account-copies .account-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (min-width: 768px) {
+    .account-personal, & ~ div .account-copies .account-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  label, & ~ div .account-copies label { display: grid; gap: 8px; min-width: 0; }
+  input:not([type="file"]), & ~ div .account-copies input {
+    width: 100%; min-width: 0; min-height: 40px; padding: 8px 12px;
+    font: 400 14px/20px var(--console-font-body);
+  }
+  input:user-invalid, & ~ div .account-copies input:user-invalid { border-color: var(--console-danger); }
+  .account-card > label { margin: 16px 0 8px; }
+  .account-segments, .account-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .account-segments button:not([data-console-button]) {
+    display: inline-flex; align-items: center; max-width: 100%; gap: 8px; padding: 4px 12px;
+    min-height: 32px; background: var(--console-soft); border-radius: 999px; font-size: 12px; font-weight: 600;
+  }
+  .account-segments button:hover { color: var(--console-danger); }
+  .account-add-segment { display: grid; grid-template-columns: minmax(0, 1fr) auto; flex: 1 0 min(222px, 100%); gap: 8px; }
+  .account-actions { justify-content: flex-end; grid-column: 1 / -1; }
+  .account-actions [role="status"] { font-size: 13px; }
+  .account-actions [role="status"]:empty { display: none; }
+  @media (min-width: 768px) {
+    .account-title:has(~ .account-actions) { grid-area: 1 / 1; }
+    .account-actions { grid-area: 1 / 2; align-self: start; max-width: 290px; }
+    .account-actions [role="status"] { order: 1; }
+  }
+  .account-editor input, & ~ div .account-copies input { --console-control: 40px; }
+  @media (min-width: 1024px) and (max-width: 1343px) {
+    .account-actions { margin-right: 148px; }
+  }
+  @media (max-width: 767px) {
+    .account-card { padding: 20px; }
+    .account-editor input, & ~ div .account-copies input { --console-control: 44px; }
+    .account-summary { grid-template-columns: auto minmax(0, 1fr); gap: 12px; }
+    .account-quick-actions { grid-column: 1 / -1; flex-wrap: wrap; gap: 8px; }
+    .account-quick-actions button { flex: 1 1 auto; padding-inline: 12px; }
+    .account-signin { align-items: stretch; flex-direction: column; }
+    & ~ div .account-copies [data-console-button] { min-height: 44px; padding-inline: 16px; }
+    .account-fields, & ~ div .account-copies .account-fields { grid-template-columns: minmax(0, 1fr); }
+    .account-segments button:not([data-console-button]), [data-console-button], .account-more { min-height: 44px; }
+    .account-actions button { flex: 1 1 auto; padding-inline: 16px; }
+    .account-actions [role="status"] { width: 100%; }
+    .account-tabs[role="tablist"] { width: 100%; }
+    .account-tabs [role="tab"] { flex: 1; min-height: 44px; }
+    .account-more { margin-left: auto; }
+  }
+}

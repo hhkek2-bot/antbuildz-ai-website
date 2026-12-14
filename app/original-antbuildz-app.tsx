@@ -1,7 +1,8 @@
 'use client';
 
 import { mountBoomliftAnimation } from './home-boomlift-animation';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { syncPricingStorageAddon } from './pricing-storage-addon';
 import './pricing-storage-addon.css';
 import { RESOURCE_TUTORIAL_CATEGORIES, RESOURCE_LEARNING_LABELS } from '../lib/resource-tutorial-categories';
@@ -41,6 +42,7 @@ import { syncConsoleBillingCopy } from './console-billing-copy';
 import './console-design-system.css';
 import { syncConsoleCompanyProfile } from './console-company-profile';
 import './console-company-profile.css';
+import { ConsoleAccountProfile, accountProfileHost, handleConsoleAccount } from './console-account-profile';
 import { ConsoleLiveInventory } from './console-live-inventory';
 
 const ORIGINAL_STYLESHEET_ID = 'antbuildz-original-styles';
@@ -2817,6 +2819,8 @@ function applyAntbuildzAiCorrections(root: HTMLElement) {
  * assets, so localhost:8081 does not depend on localhost:8080 at runtime.
  */
 export function OriginalAntbuildzApp({ className = '' }: { className?: string }) {
+  const [profileHost, setProfileHost] = useState<HTMLElement | null>(null);
+  const [alertsCard, setAlertsCard] = useState<HTMLElement | null>(null);
   useEffect(() => {
     const root = document.getElementById('root');
     if (!root) return;
@@ -2892,6 +2896,7 @@ export function OriginalAntbuildzApp({ className = '' }: { className?: string })
       }
     };
 
+    if (useCurrentConsoleBundle) root.addEventListener('click', handleConsoleAccount, true);
     document.addEventListener('click', navigateHomeFromLink, true);
     document.addEventListener('click', navigateSalesAgentFromLink, true);
     document.addEventListener('keydown', navigateSalesAgentFromLink, true);
@@ -2908,6 +2913,11 @@ export function OriginalAntbuildzApp({ className = '' }: { className?: string })
       correctionFrame = window.requestAnimationFrame(() => {
         correctionFrame = 0;
         applyAntbuildzAiCorrections(root);
+        if (useCurrentConsoleBundle) {
+          const host = accountProfileHost(root);
+          setProfileHost(host);
+          setAlertsCard(host?.parentElement?.querySelector('#notif-new')?.closest<HTMLElement>('.glass-card') ?? null);
+        }
         restoreServerMetadata();
       });
     };
@@ -2990,6 +3000,7 @@ export function OriginalAntbuildzApp({ className = '' }: { className?: string })
       observer.disconnect();
       headObserver.disconnect();
       document.removeEventListener('click', scheduleCorrections);
+      root.removeEventListener('click', handleConsoleAccount, true);
       document.removeEventListener('click', navigateHomeFromLink, true);
       document.removeEventListener('click', navigateSalesAgentFromLink, true);
       document.removeEventListener('keydown', navigateSalesAgentFromLink, true);
@@ -3009,6 +3020,7 @@ export function OriginalAntbuildzApp({ className = '' }: { className?: string })
 
   return <>
     <div id="root" className={`antbuildz-original-root ${className}`.trim()} />
+    {profileHost && createPortal(<ConsoleAccountProfile alertsCard={alertsCard} />, profileHost)}
     <ConsoleLiveInventory />
   </>;
 }
