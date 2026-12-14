@@ -5494,3 +5494,12 @@ blockquote { margin: 0; padding: 28px; border-left: 5px solid var(--yellow); bor
 .webstore2-page .antbuildz-webstore-plan-note {
   color: #fff;
 }
+
+/* Secondary entry into the interactive knowledge preview. */
+.pricing-hero .try-agent-entry, .bright-hero-actions-block .try-agent-entry {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 54px; padding: 12px 22px; border: 1px solid var(--line);
+  border-radius: 999px; background: var(--clean); color: var(--ink);
+  font: 700 1rem/1.2 var(--font-heading); text-decoration: none;
+}
+.pricing-hero .try-agent-entry { margin-top: 16px; }

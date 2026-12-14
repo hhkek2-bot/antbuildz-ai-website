@@ -813,7 +813,7 @@ changed files, sources, unresolved launch gates and required legal review.
 | `/ai-webstore-suite` | Understand the Webstore product and industrial catalogue workflows | Book a Demo | Selected Webstore listing workflow formerly reviewed at `/webstore-2-ai-webstore-preview` | Canonical product page uses the approved dusty-ochre listing workflow, mixed-category catalogue enrichment, product-page handoff and Emma recommendation experience. At 767px and below, the complete hero ends exactly at the phone viewport boundary throughout all three animated stages. The final conversation stage now uses a larger, deliberately cropped phone with a lower fade on mobile and desktop. Canonical metadata remains indexable at `https://antbuildz.ai/ai-webstore-suite`; the former preview URL redirects here |
 | `/who-we-serve` | Find the right industry application for a complex product business | Find Your Business → Book a Demo | Shared source-rendered public shell and AI Roles editorial hero | Eight existing industry destinations, dedicated instruments/electronics/technical-consumer examples, business-fit guidance and closing CTA. Desktop and mobile QA recorded below |
 | `/ai-sales-agent` | Understand the core AI Agent for complex product knowledge, recommendations, sales, rental, support and human handover | Book a Demo | `/aiagent` on 8080 | URL retained by explicit user decision on 2026-09-06. Desktop retains the reference split composition. Its repeated actions use the shared destination-owned CTA contract: Book a Demo is primary and View Pricing is secondary. At 767px and below, the hero fits exactly one small viewport, places the animated phone before both actions and keeps the persistent Agent launcher clear of the secondary action. Responsive QA details are recorded below |
-| `/ai-agent-console` | Configure and explore an AI Agent workspace | Return to Antbuildz website | `/app` on 8080, served from the copied local Console bundle | Complete local Console demo with operational navigation, sample data and browser-local state. Website-crawl submissions generate local demo pages and never request the supplied site. The Products menu and mobile navigation both open the Console. |
+| `/ai-agent-console` | Configure and explore an AI Agent workspace | Return to Antbuildz website | `/app` on 8080, served from the copied local Console bundle | Complete local Console demo with operational navigation, sample data and browser-local state. Website-crawl submissions generate local demo pages and never request the supplied site. Inventory includes a Live inventory preview for multiple public Google Sheets and sample workbooks, with one combined table and an inventory tester. The Products menu and mobile navigation both open the Console. |
 
 | `/pricing` | Compare approved product plans and choose a next step | Start 14-Day Free Trial or Talk to Sales | Transferred content; Gorgias-inspired wider plan layout | Standard plans present one cumulative Agent → Sales → Rental+ path, with one side-by-side comparison table. Current approved prices, allowances, billing mechanics, Custom panel and commercial terms are recorded below |
 | `/resources` | Discover practical industrial AI education | Explore a Guide | `/resources` on 8080 | Transferred composition retained; shared typography passed 1440px/390px QA; grouped header dropdown, all topic destinations and mobile access verified |
@@ -836,6 +836,160 @@ Knowledge Base filtering/dialog dismissal and Deploy disclosures were exercised.
 Focused ESLint, four existing regression tests and the production build pass.
 The Console is still a local copied-bundle demo; no deployment occurred. See
 `CONSOLE-DESIGN-SYSTEM.md` and `audit/console-system-2026-10-27/REPORT.md`.
+
+Live inventory preview — 23 November 2026. Design mode. The existing Inventory
+screen contains an agent-scoped source list, file and tab filters, one combined
+table and a **Test inventory** dialog. The browser stores each source separately
+and checks public Google workbooks while the agent is open. Private Google
+authorisation, background sync while the Console is closed and production
+conversation retrieval require the operational backend. Verified import from a
+public Google workbook, independent refresh, revoked access, agent isolation,
+and the layout at 1280px, 1024px and 390px.
+
+Inventory usability refinement — 23 November 2026. Inventory has one
+Google Sheets connection area above a read-only listing table. Listings are
+grouped by their category column or sheet tab and reviewable by category,
+source, or search. **Manage sheets** links to Google Sheets for listing
+changes. The populated sample at
+`/ai-agent-console?tab=inventory&inventoryPreview=1` uses in-memory data
+and can simulate a forklift return in the inventory tester. Verified grouped
+listings, category and file filters, the Google Sheets edit link, and the
+desktop and mobile navigation density. The connection area accepts multiple
+Google Sheet URLs in one submission. Each URL shows its own progress or
+recovery action. The inline guide explains the difference from Knowledge Base
+and the public-sheet preview access limit. A readable workbook populates the
+listings immediately. Ambiguous tabs can be selected individually, and workbooks
+with no recognisable inventory remain disconnected. The design polish keeps
+the URL field and compact connection rows together, with a separate surface
+for the read-only listings. Verified the connection, guide, filter, tester,
+and error recovery at 1320px, 1024px and 390px. The live demo starts reading
+when a valid Google Sheets URL is pasted into its empty field. The first page
+of newly imported listings appears one row at a time, with reduced-motion
+users receiving the complete result immediately. The demo accepts real
+public sheets and keeps its connections in memory. Restricted sheets show
+a Google authorisation message.
+
+Multi-source Inventory design — 24 November 2026. The inline source selector supports
+account approval, resource selection and inventory validation for private Google
+Sheets, Excel on OneDrive and Notion. These account flows use labelled demo data.
+Public Google Sheet links continue to use the live local importer. The shared
+validation distinguishes usable inventory, a table that needs confirmation,
+and unrelated content. The Inventory panel offers a downloadable starter
+workbook. Verified provider selection, acceptance, rejection and ambiguous
+availability in the browser, including the 390px source picker. Demo account approvals last for the open
+session. The public importer ignores standalone horizontally merged banners
+and recognises whole-number stock values exported as decimals. A single inline
+selector changes the form to match the provider. Public Google links retain
+direct paste and import. For account connections, selecting a workbook or
+database checks the content immediately, with the preview and decision in
+the same dialog. Verified the shortened connection flow and layouts at 1280px
+and 390px.
+
+Spreadsheet-style Inventory refinement — 25 November 2026. The source selector
+shows the Google Sheets, OneDrive and Notion logos. Valid sources feed
+directly into one read-only grid, with category and source as columns.
+Ambiguous tables ask for confirmation and unrelated files are rejected.
+Verified keyboard provider selection, a direct workbook import, validation
+states, category filtering and depot-specific lookup, and inspected the grid
+at 1280px and 390px.
+
+Sheet selection and sync controls — 1 December 2026. Inventory starts with one
+centred connection action. After the first import, a compact header button
+opens the same provider chooser. Radio buttons select the sheet displayed in
+the single-line, read-only grid. Use in agent and Auto-sync are saved per
+sheet. The selected sheet shows its last successful sync date and time.
+Public Google Sheet auto-sync checks run while the Console is open. Verified
+the empty state, import with a workbook fixture, persisted switches, manual
+sync while automatic checks are paused, and agent exclusion. Inspected the
+layouts at 1280px and 390px.
+
+Inventory design refinement — 1 December 2026. The connection form shows
+all three branded provider choices up front, with a dedicated link field
+for Google Sheets. The selected sheet, sync controls and full-width
+read-only grid share one compact layout. Verified keyboard provider selection,
+fixture import, sheet switching and saved sync controls at 1280px and 390px.
+
+Connected sheets — 1 December 2026. Sheets appear one per row, with
+independent Use in agent and Auto-sync switches, the last successful sync
+date and time, and actions for each sheet. The selected radio button
+determines which listings appear below. Verified the three-sheet layout and
+independent controls at 1280px and 390px.
+
+Inventory sheet picker redesign — 1 December 2026. A compact selector
+and selected sheet's last sync sit above a separate read-only table.
+Per-sheet controls are available in Sheet settings. The fleet example
+has 28 rows and nine columns, and spare parts has 12 rows and seven
+columns. The table scrolls independently and keeps its headings visible.
+Verified sheet switching, independent settings and responsive layouts
+from 320px to 1440px.
+
+Inventory visual polish — 1 December 2026. Connected sheets use an
+accessible yellow plus for connection. The read-only table uses lighter
+rules and leads with item, availability and depot. Verified keyboard
+connection, sheet switching and the table layout from 320px to 1440px.
+
+Inventory connection flow — 1 December 2026. The plus opens the
+provider chooser. Example authorisation reveals a file selector and a
+link field. Public Google Sheets links still use the existing importer.
+The preview uses smaller grey text and a uniform white grid. Verified
+all three example connections, pasted-link import, unsuitable-file
+feedback and the public-link path using a workbook fixture.
+
+Visible sheet connectors — 1 December 2026. The compact connector panel
+lists each connected sheet with its provider, radio selection, last sync
+and independent agent and sync switches. The plus opens the provider
+chooser. The selected sheet's summary and table sit in a separate
+aligned panel. Verified three connectors, keyboard selection, per-sheet
+controls and mobile layout from 320px to 1440px.
+
+Inventory sheet details — 1 December 2026. The connector shows a
+display name, the provider's original file name and an editable remark.
+The provider identifier stays out of the visible title. Verified edits
+survive refresh and reload for a connected workbook fixture and checked
+the connector layout from 320px to 1440px.
+
+Single-line sheet connectors — 1 December 2026. The connector list has
+separate columns for sheet name, original file, purpose remark, last
+sync, agent use and automatic sync. The two switches sit together on
+the right. Rows stay on one line and scroll horizontally when needed.
+
+Numbered Inventory grids — 1 December 2026. The connectors and the
+read-only inventory table have a left-hand row number column. The
+connector typography is smaller, and blue enabled switches and lighter
+Edit buttons distinguish controls from data. Verified desktop and
+mobile row sequences, sheet selection and independent switches.
+
+Inventory file names — 2 December 2026. Sheet details shows the original
+file name separately from the optional display name and remark. A Google
+Sheet rename appears after sync. Verified on desktop and mobile that a
+custom name and remark persist and a blank display name follows the original.
+
+Wide Inventory table — 2 December 2026. The read-only grid has column-specific
+widths, a horizontal scroll control, and space below the last row. The footer
+shows the row range and supports direct page jumps at 50 rows per page. The
+Equipment fleet sample has 17 data columns and selectable 1,000- and
+100,000-row sizes in Sheet actions. Verified browser paging through row
+100,000 at desktop and mobile widths, and pagination of a 1,000-row workbook
+through the local import path. Workbook import limits still apply.
+
+Simplified sheet connectors — 4 December 2026. Each row shows the source file
+name once and keeps one editable remark. A trash icon at the right opens the
+disconnect confirmation. Verified remark persistence and disconnection with
+a local workbook fixture. The fleet grid scrolls vertically through each
+50-row page. At 1440 × 900 and 390 × 844 it showed 12 and 9 full rows
+respectively before scrolling.
+
+Inventory guidance — 4 December 2026. The page intro explains how to use a
+product or stock list for agent availability answers. An inline guide covers
+connection, the workbook template, source updates and Knowledge Base. Remark
+editing uses a labelled pencil icon. Verified the guide and remark editor on
+desktop and the guide and connection entry points on mobile.
+
+Inline Inventory remarks — 4 December 2026. Clicking the remark or pencil
+opens a field in the connector row. Enter or leaving the field saves the
+remark, and Escape cancels. How it works opens a one-sentence note. Verified
+desktop and mobile editing and confirmed saved remarks persist after reload
+with a workbook fixture.
 
 ## 2026-09-03 — Webstore hero follows the established title gap
 
@@ -3883,3 +4037,21 @@ focused lint passes.
 - Homepage floating conversation viewport extends downward by 32px on desktop and 24px on mobile, preserving its starting position.
 
 - Homepage floating boom lift animation now uses six English exchanges from the original source, excluding translation and final booking-confirmation exchanges. Preserves the 18-row specification scroll, reach diagram enlargement, suitability reply, catalogue and rental options. Compact viewport capped at 420px desktop; faster typing and approximately 27-second loop.
+
+### 2026-12-02 — Try Your AI Agent
+
+Added the source-owned `/try-agent` route in Design mode, using the public page shell, Antbuildz heading gradient, yellow controls and Emma portrait. The home, AI Agent and pricing pages include a secondary **Try Your AI Agent** entry. The landing action is **Try My AI Agent** and the conversation links to the existing sign-up page through **Activate My AI Agent**.
+
+Status is a working, restricted Mac demo. Ingestion, on-device model responses, source-linked PDF downloads and images, session limits, partial success, sign-up navigation and desktop/tablet/mobile layouts were checked. The public landing has canonical metadata and a guided-demo fallback outside the local environment. Public anonymous inference, account-bound knowledge transfer and downstream conversion reporting require production integration. Review evidence and screenshots are in `output/try-agent-demo/`.
+
+
+### 2026-12-04 — Live broken-page and SEO audit
+
+Audited production read-only: 161 discovered internal HTTP URLs, all 62 sitemap
+pages, 108 distinct on-site browser URLs and nine mobile layouts. Found 25
+linked HTTP 404 destinations, 11 tutorials that return 200 but render a not-found
+screen, and conflicting canonical tags on all eight industry pages. Live fixes
+remain outstanding; no deployment or product implementation changes were made.
+The report, exact failing URLs and referrers are in
+`audit/live-website-2026-12-04/Antbuildz-AI-Live-Website-Audit-2026-12-04.html`
+and `audit/live-website-2026-12-04/broken-links.csv`.

@@ -135,6 +135,23 @@
 #root [data-console-system] main button.shrink-0.rounded-full:not([role]) { min-height: var(--console-control-compact); font-size: var(--console-type-small); }
 #root [data-console-system] :is(.bright-nav-item, .bright-nav-item-active) { font-family: var(--console-font-body); font-size: var(--console-type-body); }
 
+/* The expanded desktop sidebar can use denser navigation than the touch drawer. */
+@media (min-width: 1024px) and (pointer: fine) {
+  #root [data-console-system] aside:has(> nav [data-tutorial-target^="nav-"]) > div:has(> [aria-label="Collapse sidebar"]) { padding-block: 8px 4px; }
+  #root [data-console-system] aside:has(> nav [data-tutorial-target^="nav-"]) > div:has(> [data-tutorial-target="agent-switcher"]) { padding-block: 6px; }
+  #root [data-console-system] aside:has(> nav [data-tutorial-target^="nav-"]) > div:has(+ nav) { padding-block: 4px; }
+  #root [data-console-system] aside:has(> nav [data-tutorial-target^="nav-"]) > nav ~ div { padding-block: 8px; }
+  #root [data-console-system] aside > div > [data-tutorial-target="agent-switcher"] { padding-block: 6px; }
+  #root [data-console-system] aside > nav:has([data-tutorial-target^="nav-"]) { padding-bottom: 8px; }
+  #root [data-console-system] aside > nav:has([data-tutorial-target^="nav-"]) > div { margin-block: 1px; }
+  #root [data-console-system] aside > nav > div:has(> button[data-tutorial-target^="nav-"]) > p { padding-bottom: 3px; }
+  #root [data-console-system] aside > nav > div.pt-4:has(> button[data-tutorial-target^="nav-"]) { padding-top: 8px; }
+  #root [data-console-system] aside > nav :is(.bright-nav-item, .bright-nav-item-active) {
+    min-height: var(--console-control-compact);
+    padding-block: 5px;
+  }
+}
+
 #root [data-console-system] :is(.glass-card, .console-video-banner, .console-overview__summary > button, .console-overview__guide, .antbuildz-deploy__card, .antbuildz-deploy__guide) { border-color: var(--console-line); border-radius: var(--console-radius-card); box-shadow: var(--console-shadow); }
 #root [data-console-system] .glass-card:hover { border-color: var(--console-line); box-shadow: var(--console-shadow); }
 #root [data-console-system] :is(.antbuildz-ai-rules__badge, .antbuildz-ai-rules__tip strong) { color: var(--console-ink); }

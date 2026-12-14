@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: base, lastModified: lastVerified },
+    { url: base + "/try-agent", lastModified: "2026-12-02" },
     ...canonicalStaticSlugs.map((slug) => ({
       url: `${base}/${slug}`,
       lastModified: slug === 'ai-agent' ? '2026-09-11' : refinedRoutes.has(slug) ? '2026-09-06' : lastVerified,

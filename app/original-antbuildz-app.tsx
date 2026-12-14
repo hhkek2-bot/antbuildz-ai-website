@@ -41,6 +41,7 @@ import { syncConsoleBillingCopy } from './console-billing-copy';
 import './console-design-system.css';
 import { syncConsoleCompanyProfile } from './console-company-profile';
 import './console-company-profile.css';
+import { ConsoleLiveInventory } from './console-live-inventory';
 
 const ORIGINAL_STYLESHEET_ID = 'antbuildz-original-styles';
 const ORIGINAL_SCRIPT_ID = 'antbuildz-original-app';
@@ -3006,5 +3007,8 @@ export function OriginalAntbuildzApp({ className = '' }: { className?: string })
     };
   }, []);
 
-  return <div id="root" className={`antbuildz-original-root ${className}`.trim()} />;
+  return <>
+    <div id="root" className={`antbuildz-original-root ${className}`.trim()} />
+    <ConsoleLiveInventory />
+  </>;
 }

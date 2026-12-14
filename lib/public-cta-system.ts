@@ -75,6 +75,19 @@ function placeDemoBeforePricing(root: HTMLElement) {
 }
 
 export function applyPublicCtaSystem(root: HTMLElement, pathname: string) {
+  const previewMount = ({
+    '/': '.antbuildz-home-hero-actions',
+    '/ai-agent': '[data-antbuildz-sales-agent] .bright-hero-actions-block',
+    '/pricing': '.pricing-hero',
+  } as Record<string, string>)[pathname];
+  const mount = previewMount && root.querySelector(previewMount);
+  if (mount && !mount.querySelector('a[href="/try-agent"]')) {
+    const link = document.createElement('a');
+    link.href = '/try-agent';
+    link.textContent = 'Try Your AI Agent';
+    link.className = 'try-agent-entry';
+    mount.appendChild(link);
+  }
   if (!PUBLIC_CTA_PAGES.has(pathname)) return;
 
   root.querySelectorAll<HTMLAnchorElement>(PUBLIC_CTA_SELECTORS).forEach(link => {

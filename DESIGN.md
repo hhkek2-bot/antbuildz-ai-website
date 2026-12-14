@@ -101,6 +101,8 @@ uses Inter (14px body / 13px table / 12px helper), standard actions and fields
 are 44px high, buttons are pills, fields have 12px corners and main cards have
 20px corners. Mobile section headings use 18px. Preserve customer chat themes
 and task-specific metric/illustration layouts as deliberate exceptions.
+Use 36px rows in the expanded desktop sidebar with a fine pointer and keep
+44px rows in the touch navigation drawer.
 
 ## Colour discipline
 
