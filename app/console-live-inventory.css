@@ -502,21 +502,118 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 4px 10px;
-  margin-bottom: 10px;
+  gap: 6px 10px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--console-line, #e2e8f0);
+  background: var(--console-canvas, #f8f7ff);
   color: var(--console-body, #475569);
   font-size: var(--console-type-small, 12px);
 }
-.live-inventory-import-progress progress { width: 84px; height: 8px; accent-color: var(--console-primary, #ffc501); }
-.live-inventory-import-progress [role="status"] { color: var(--console-success, #166534); font-weight: 600; }
+.live-inventory-import-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--console-primary, #ffc501);
+}
+.live-inventory-import-progress[data-phase="done"] .live-inventory-import-dot {
+  background: var(--console-success, #166534);
+}
+.live-inventory-import-label {
+  color: var(--console-ink, #0f172a);
+  font-weight: 600;
+}
+.live-inventory-import-progress[data-phase="done"] .live-inventory-import-label {
+  color: var(--console-success, #166534);
+}
+.live-inventory-import-progress progress {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 112px;
+  height: 7px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: var(--console-line, #e2e8f0);
+}
+.live-inventory-import-progress progress::-webkit-progress-bar {
+  border-radius: 999px;
+  background: var(--console-line, #e2e8f0);
+}
+.live-inventory-import-progress progress::-webkit-progress-value {
+  border-radius: 999px;
+  background: var(--console-primary, #ffc501);
+  transition: width 120ms linear;
+}
+.live-inventory-import-progress progress::-moz-progress-bar {
+  border-radius: 999px;
+  background: var(--console-primary, #ffc501);
+}
+.live-inventory-import-progress[data-phase="done"] progress::-webkit-progress-value {
+  background: var(--console-success, #166534);
+}
+.live-inventory-import-progress[data-phase="done"] progress::-moz-progress-bar {
+  background: var(--console-success, #166534);
+}
+.live-inventory-import-count {
+  margin-inline-start: auto;
+  color: var(--console-muted, #64748b);
+  font-variant-numeric: tabular-nums;
+}
+
+.live-inventory-indexing-skeleton {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--console-line, #e2e8f0);
+  background: var(--console-surface, #fff);
+}
+.live-inventory-skeleton-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--console-line, #e2e8f0);
+}
+.live-inventory-skeleton-cell {
+  display: block;
+  height: 11px;
+  border-radius: 999px;
+  background: var(--console-soft, #f1eff8);
+}
 
 @media (prefers-reduced-motion: no-preference) {
-  .live-inventory tr[data-new-listing] { animation: live-inventory-row-arrival 420ms ease-out; }
+  .live-inventory-import-progress:not([data-phase="done"]) .live-inventory-import-dot {
+    animation: live-inventory-pulse 1s ease-in-out infinite;
+  }
+  .live-inventory-skeleton-cell {
+    animation: live-inventory-pulse 1.1s ease-in-out infinite;
+  }
+  .live-inventory tr[data-new-listing] {
+    animation: live-inventory-row-arrival 620ms ease-out;
+  }
+}
+
+@keyframes live-inventory-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .4; }
 }
 
 @keyframes live-inventory-row-arrival {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+    background: color-mix(in srgb, var(--console-primary, #ffc501) 18%, var(--console-surface, #fff));
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(0);
+    background: color-mix(in srgb, var(--console-primary, #ffc501) 10%, var(--console-surface, #fff));
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    background: transparent;
+  }
 }
 
 .live-inventory label,
@@ -591,7 +688,7 @@
   border-radius: 999px;
   background: var(--console-line-strong, #94a3b8);
 }
-.live-inventory-results > :is(p, .live-inventory-import-progress) { margin: 2px 16px 8px; }
+.live-inventory-results > p { margin: 2px 16px 8px; }
 .live-inventory-results > p:last-child { margin-bottom: 16px; }
 #root [data-console-system] .live-inventory table {
   width: 100%;

@@ -10,8 +10,11 @@ import './console-live-inventory.css';
 
 const MINUTE = 60_000;
 const PAGE_SIZE = 50;
-const DEMO_REVEAL_INTERVAL = 420;
-const DEMO_REVEAL_BUDGET = 2800;
+const INDEXING_DELAY = 600;
+const DEMO_REVEAL_MIN_INTERVAL = 70;
+const DEMO_REVEAL_MAX_INTERVAL = 200;
+const DEMO_REVEAL_BUDGET = 3500;
+const IMPORT_DONE_HOLD = 1600;
 const INVENTORY_URL = '/ai-agent-console?tab=inventory';
 const PREVIEW_URL = `${INVENTORY_URL}&inventoryPreview=1`;
 const PREVIEW_ROW_COUNTS = [1_000, 100_000] as const;
@@ -104,25 +107,66 @@ const EXTRA_SAMPLE: InventoryWorkbook = { id: 'sample-attachments', name: 'Forkl
   ],
 }] };
 
-function sampleFleetRows(rows: InventoryRow[], count: number) {
-  const notes = [
-    'Confirm mast clearance before delivery',
-    'Includes charger and site induction',
-    'Collection by appointment only',
-    'Delivery available on a low-loader. Confirm access and unloading space with the depot.',
+const FLEET_NOTES = [
+  'Confirm mast clearance before delivery',
+  'Includes charger and site induction',
+  'Collection by appointment only',
+  'Delivery available on a low-loader. Confirm access and unloading space with the depot.',
+];
+
+const FLEET_EXTRA_HEADERS = ['Power', 'Year', 'Meter hours', 'Last service', 'Next inspection', 'Day rate', 'Min. hire', 'Notes'];
+
+function fleetExtraValues(name: string, tab: string, index: number) {
+  return [
+    name.includes('LPG') ? 'LPG' : name.includes('diesel') || tab === 'Generators' ? 'Diesel' : 'Electric',
+    String(2020 + index % 7),
+    (260 + index * 137).toLocaleString('en-SG'),
+    `2026-11-${String(1 + index).padStart(2, '0')}`,
+    `2027-02-${String(1 + index).padStart(2, '0')}`,
+    `S$${(120 + 25 * index).toLocaleString('en-SG')}`,
+    index % 3 === 0 ? '3 days' : '1 day',
+    FLEET_NOTES[index % FLEET_NOTES.length],
   ];
+}
+
+function enrichFleetWorkbook(): InventoryWorkbook {
+  let rowIndex = 0;
+  return {
+    id: 'sample-rental-fleet',
+    name: SAMPLE_SHEETS[0].name,
+    tabs: SAMPLE_SHEETS[0].tabs.map(tab => {
+      if (tab.rows[0]?.[0] !== 'Equipment') return tab;
+      return {
+        name: tab.name,
+        rows: tab.rows.map((row, idx) => idx === 0
+          ? [...row, ...FLEET_EXTRA_HEADERS]
+          : [...row, ...fleetExtraValues(row[0] ?? '', tab.name, rowIndex++)]),
+      };
+    }),
+  };
+}
+
+const DEMO_PUBLIC_WORKBOOKS: Record<string, { workbook: InventoryWorkbook; remark?: string }> = {
+  'sample-rental-fleet': { workbook: enrichFleetWorkbook(), remark: SAMPLE_SHEETS[0].remark },
+  'sample-parts-stock': { workbook: { id: 'sample-parts-stock', name: SAMPLE_SHEETS[1].name, tabs: SAMPLE_SHEETS[1].tabs }, remark: SAMPLE_SHEETS[1].remark },
+  [EXTRA_SAMPLE.id]: { workbook: EXTRA_SAMPLE },
+};
+
+const PRIMARY_DEMO_PUBLIC_IDS = ['sample-rental-fleet', 'sample-parts-stock'] as const;
+
+function defaultPublicDemoLinks(connected: InventorySource[]) {
+  const connectedIds = new Set(connected.map(source => source.id));
+  const primary = PRIMARY_DEMO_PUBLIC_IDS.filter(id => !connectedIds.has(id));
+  if (primary.length) return primary.map(sheetUrl).join('\n');
+  return !connectedIds.has(EXTRA_SAMPLE.id) ? sheetUrl(EXTRA_SAMPLE.id) : '';
+}
+
+function sampleFleetRows(rows: InventoryRow[], count: number) {
   const sample = rows.map((row, index): InventoryRow => ({
     ...row,
     details: [
       ...row.details,
-      ['Power', row.name.includes('LPG') ? 'LPG' : row.name.includes('diesel') || row.tab === 'Generators' ? 'Diesel' : 'Electric'],
-      ['Year', String(2020 + index % 7)],
-      ['Meter hours', (260 + index * 137).toLocaleString('en-SG')],
-      ['Last service', `2026-11-${String(1 + index).padStart(2, '0')}`],
-      ['Next inspection', `2027-02-${String(1 + index).padStart(2, '0')}`],
-      ['Day rate', `S$${(120 + 25 * index).toLocaleString('en-SG')}`],
-      ['Min. hire', index % 3 === 0 ? '3 days' : '1 day'],
-      ['Notes', notes[index % notes.length]],
+      ...FLEET_EXTRA_HEADERS.map((label, detailIndex): [string, string] => [label, fleetExtraValues(row.name, row.tab, index)[detailIndex]]),
     ],
   }));
   return Array.from({ length: count }, (_, index) => {
@@ -242,7 +286,17 @@ function LiveInventory({ agent, host, preview }: { agent: string; host: HTMLElem
   const [connecting, setConnecting] = useState(false);
   const connectingRef = useRef(false);
   const [selection, setSelection] = useState<SheetAttempt | null>(null);
-  const [latestImport, setLatestImport] = useState<{ id: string; total: number; visible: number } | null>(null);
+  const [latestImport, setLatestImport] = useState<{ id: string; total: number; visible: number; phase: 'indexing' | 'populating' | 'done' } | null>(null);
+  const importRunId = useRef(0);
+  const mountedRef = useRef(true);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      importRunId.current += 1;
+    };
+  }, []);
 
 
   const updateSources = (next: InventorySource[]) => {
@@ -352,49 +406,64 @@ function LiveInventory({ agent, host, preview }: { agent: string; host: HTMLElem
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  async function connect(workbook: InventoryWorkbook, inventory: ReturnType<typeof extractInventory>, selectedTab?: string, closeOnConnect = false) {
+  function startStagedReveal(sourceId: string, total: number) {
+    const runId = ++importRunId.current;
+    setLatestImport({ id: sourceId, total, visible: 0, phase: 'indexing' });
+    void (async () => {
+      await new Promise(resolve => window.setTimeout(resolve, INDEXING_DELAY));
+      if (!mountedRef.current || importRunId.current !== runId) return;
+      const steps = Math.min(total, PAGE_SIZE);
+      const interval = Math.max(DEMO_REVEAL_MIN_INTERVAL, Math.min(DEMO_REVEAL_MAX_INTERVAL, Math.floor(DEMO_REVEAL_BUDGET / steps)));
+      for (let shown = 1; shown <= steps; shown++) {
+        if (!mountedRef.current || importRunId.current !== runId) return;
+        const visible = shown === steps ? total : shown;
+        setLatestImport({ id: sourceId, total, visible, phase: shown === steps ? 'done' : 'populating' });
+        if (shown < steps) await new Promise(resolve => window.setTimeout(resolve, interval));
+      }
+      await new Promise(resolve => window.setTimeout(resolve, IMPORT_DONE_HOLD));
+      if (!mountedRef.current || importRunId.current !== runId) return;
+      setLatestImport(value => value?.id === sourceId ? null : value);
+    })();
+  }
+
+  async function connect(
+    workbook: InventoryWorkbook,
+    inventory: ReturnType<typeof extractInventory>,
+    selectedTab?: string,
+    closeOnConnect = false,
+    selectSource = true,
+    remark?: string,
+  ) {
     if (!inventory.rows.length) throw new Error('No equipment rows were found in this source.');
     if (current.current.some(source => source.id === workbook.id)) return;
     const checked = Date.now();
     const source: InventorySource = {
-      agent, id: workbook.id, name: originalInventoryTitle(workbook.name, workbook.id), provider: workbook.provider, selectedTab,
+      agent, id: workbook.id, name: originalInventoryTitle(workbook.name, workbook.id), remark, provider: workbook.provider, selectedTab,
       tabs: inventory.recognised, rows: inventory.rows, checked, lastSynced: checked,
     };
     if (!preview) await saveSource(source);
     const total = source.rows.length;
-    const staged = preview && total > 0 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (preview) setLatestImport({ id: source.id, total, visible: staged ? 0 : total });
+    const staged = selectSource && total > 0 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     updateSources([...current.current, source]);
     setAttempts(previous => previous.filter(attempt => attempt.key !== source.id));
-    setView({ id: source.id, page: 0 });
+    if (selectSource) setView({ id: source.id, page: 0 });
     if (closeOnConnect) setDialog(value => value === 'public' ? null : value);
-
-    if (staged) {
-      // Stage the visible page, then make the remaining pages available together.
-      const steps = Math.min(total, PAGE_SIZE);
-      const interval = Math.min(DEMO_REVEAL_INTERVAL, Math.floor(DEMO_REVEAL_BUDGET / steps));
-      for (let shown = 1; shown <= steps; shown++) {
-        await new Promise(resolve => window.setTimeout(resolve, interval));
-        const visible = shown === steps ? total : shown;
-        setLatestImport({ id: source.id, total, visible });
-      }
-    }
+    if (staged) startStagedReveal(source.id, total);
   }
 
   function updateAttempt(key: string, change: Partial<SheetAttempt>) {
     setAttempts(previous => previous.map(attempt => attempt.key === key ? { ...attempt, ...change } : attempt));
   }
 
-  async function readAttempt(attempt: SheetAttempt, closeOnConnect = false) {
+  async function readAttempt(attempt: SheetAttempt, closeOnConnect = false, selectSource = true) {
     if (!attempt.id) {
       updateAttempt(attempt.key, { status: 'Needs attention', message: 'Paste the link from a Google Sheet’s address bar.' });
       return false;
     }
     updateAttempt(attempt.key, { status: 'Reading', message: undefined });
     try {
-      const workbook = preview && attempt.id === EXTRA_SAMPLE.id
-        ? EXTRA_SAMPLE
-        : { id: attempt.id, ...await loadGoogleWorkbook(attempt.id) };
+      const demo = DEMO_PUBLIC_WORKBOOKS[attempt.id];
+      const workbook = demo ? demo.workbook : { id: attempt.id, ...await loadGoogleWorkbook(attempt.id) };
       const result = inspectInventorySource(workbook.tabs);
       if (result.kind === 'rejected') {
         updateAttempt(attempt.key, { status: 'Not inventory', message: result.message });
@@ -407,7 +476,7 @@ function LiveInventory({ agent, host, preview }: { agent: string; host: HTMLElem
         });
         return false;
       }
-      await connect(workbook, result.inventory, undefined, closeOnConnect);
+      await connect(workbook, result.inventory, undefined, closeOnConnect, selectSource, demo?.remark);
       return true;
     } catch (error) {
       const accessRequired = error && typeof error === 'object' && 'accessLost' in error && error.accessLost;
@@ -430,6 +499,13 @@ function LiveInventory({ agent, host, preview }: { agent: string; host: HTMLElem
     }
   }
 
+  function openPublicDialog() {
+    setNotice('');
+    setAttempts([]);
+    setLinks(defaultPublicDemoLinks(current.current));
+    setDialog('public');
+  }
+
   async function connectLinks(input: string) {
     if (connectingRef.current || !loaded) return;
     const existing = new Set([...current.current.map(source => source.id), ...attempts.map(attempt => attempt.key)]);
@@ -450,8 +526,11 @@ function LiveInventory({ agent, host, preview }: { agent: string; host: HTMLElem
     await withConnectionProgress(async () => {
       setAttempts(previous => [...previous, ...batch]);
       let complete = attempts.length === 0;
+      let selectedNew = false;
       for (const attempt of batch) {
-        if (!await readAttempt(attempt, complete && batch.length === 1)) complete = false;
+        const connected = await readAttempt(attempt, complete && batch.length === 1, !selectedNew);
+        if (connected) selectedNew = true;
+        else complete = false;
       }
       if (complete && batch.length > 1) setDialog(value => value === 'public' ? null : value);
     });
@@ -492,6 +571,10 @@ function LiveInventory({ agent, host, preview }: { agent: string; host: HTMLElem
       setBusy(ids => [...ids, source.id]);
       if (!preview) await saveSource(source, true);
       const remaining = current.current.filter(item => item.id !== source.id);
+      if (latestImport?.id === source.id) {
+        importRunId.current += 1;
+        setLatestImport(null);
+      }
       updateSources(remaining);
       pending.current.delete(source.id);
       setView(value => value.id === source.id ? { id: remaining[0]?.id ?? '', page: 0 } : value);
@@ -519,8 +602,9 @@ function LiveInventory({ agent, host, preview }: { agent: string; host: HTMLElem
   }, [listings]);
 
   if (!host) return null;
-  const importing = !!(latestImport && selected?.id === latestImport.id && latestImport.visible < latestImport.total);
-  const count = importing && latestImport ? latestImport.visible : listings?.length ?? 0;
+  const activeImport = latestImport && selected?.id === latestImport.id ? latestImport : null;
+  const importing = !!(activeImport && activeImport.phase !== 'done');
+  const count = importing && activeImport ? activeImport.visible : listings?.length ?? 0;
   const pages = Math.max(1, Math.ceil(count / PAGE_SIZE));
   const page = Math.min(view.page, pages - 1);
   const firstRow = page * PAGE_SIZE;
@@ -540,6 +624,7 @@ function LiveInventory({ agent, host, preview }: { agent: string; host: HTMLElem
     : undefined;
   const selectedWorkbook = selection?.workbook;
   const providerDialog = dialog === 'google' || dialog === 'onedrive' || dialog === 'notion' ? dialog : null;
+  const demoPublicLinks = defaultPublicDemoLinks(sources);
 
   return createPortal(
     <section className="live-inventory" aria-label="Live inventory">
@@ -596,7 +681,9 @@ function LiveInventory({ agent, host, preview }: { agent: string; host: HTMLElem
                   const provider = source.provider ?? 'google';
                   const name = sourceLabel(source);
                   const issue = issues[source.id];
-                  const syncStatus = isBusy ? 'Checking…'
+                  const isIndexing = latestImport?.id === source.id && latestImport.phase !== 'done';
+                  const syncStatus = isIndexing ? (latestImport?.phase === 'indexing' ? 'Indexing…' : 'Populating…')
+                    : isBusy ? 'Checking…'
                     : source.blocked ? 'Access unavailable'
                     : !isCurrent(source, now) ? 'Out of date'
                     : issue ? 'Check failed'
@@ -657,12 +744,27 @@ function LiveInventory({ agent, host, preview }: { agent: string; host: HTMLElem
                 onClick={() => setDialog('settings')}>Actions</button>
             </div>
           </header>
-          {importing && latestImport && <div className="live-inventory-import-progress" role="status">
-            <span>Adding rows</span>
-            <progress aria-label="Rows added" value={latestImport.visible} max={latestImport.total} />
-            <span>{latestImport.visible} of {latestImport.total.toLocaleString()}</span>
+          {activeImport && <div className="live-inventory-import-progress" data-phase={activeImport.phase} role="status">
+            <span className="live-inventory-import-dot" aria-hidden="true" />
+            <span className="live-inventory-import-label">
+              {activeImport.phase === 'indexing'
+                ? 'Reading sheet & indexing columns…'
+                : activeImport.phase === 'populating'
+                  ? 'Populating inventory…'
+                  : `Indexed ${activeImport.total.toLocaleString()} ${activeImport.total === 1 ? 'row' : 'rows'}`}
+            </span>
+            <progress aria-label="Rows indexed" value={activeImport.visible} max={activeImport.total} />
+            <span className="live-inventory-import-count">{activeImport.visible.toLocaleString()} of {activeImport.total.toLocaleString()}</span>
           </div>}
-          {count > 0 ? <>
+          {activeImport?.phase === 'indexing' ? <div className="live-inventory-indexing-skeleton" aria-hidden="true">
+            {Array.from({ length: 5 }, (_, index) => <div key={index} className="live-inventory-skeleton-row">
+              <span className="live-inventory-skeleton-cell" style={{ width: '28%' }} />
+              <span className="live-inventory-skeleton-cell" style={{ width: '14%' }} />
+              <span className="live-inventory-skeleton-cell" style={{ width: '12%' }} />
+              <span className="live-inventory-skeleton-cell" style={{ width: '18%' }} />
+              <span className="live-inventory-skeleton-cell" style={{ width: '16%' }} />
+            </div>)}
+          </div> : count > 0 ? <>
             <InventoryGrid key={selected.id} tableRef={tableRef} name={selectedName}>
               <table style={{ minWidth: columnWidths.reduce((total, width) => total + width, 0) }}>
                 <caption className="sr-only">{selectedName}, read-only listings</caption>
@@ -725,10 +827,7 @@ function LiveInventory({ agent, host, preview }: { agent: string; host: HTMLElem
         <p className="live-inventory-connect-intro">Choose where you keep your product or stock list.</p>
         <InventoryProviderChoices onSelect={setDialog} />
         <div className="live-inventory-connect-links">
-          <button type="button" className="live-inventory-text-action" onClick={() => {
-            setNotice('');
-            setDialog('public');
-          }}>Use a public Google Sheets link</button>
+          <button type="button" className="live-inventory-text-action" onClick={openPublicDialog}>Use a public Google Sheets link</button>
           <a href={INVENTORY_TEMPLATE_URL} download>Inventory template</a>
         </div>
       </InventoryDialog>}
@@ -739,12 +838,14 @@ function LiveInventory({ agent, host, preview }: { agent: string; host: HTMLElem
         }}>
           <div className="live-inventory-link-entry">
             <label htmlFor="inventory-sheet-links">Google Sheets links</label>
-            <textarea id="inventory-sheet-links" rows={Math.min(4, links.split('\n').length)}
+            <textarea id="inventory-sheet-links" rows={Math.min(4, Math.max(2, links.split('\n').length))}
               placeholder="Paste a Google Sheets link"
               aria-describedby="inventory-sheet-link-help" spellCheck={false} autoCapitalize="none" value={links}
               onChange={event => setLinks(event.target.value)}
               onPaste={event => {
-                if (!preview || connectingRef.current || !loaded || event.currentTarget.value.trim()) return;
+                const field = event.currentTarget;
+                const allSelected = field.selectionStart === 0 && field.selectionEnd === field.value.length;
+                if (connectingRef.current || !loaded || (field.value.trim() && !allSelected)) return;
                 const pasted = event.clipboardData.getData('text').trim();
                 if (!pasted || !pasted.split(/\s+/).every(link => googleSheetId(link))) return;
                 event.preventDefault();
@@ -755,9 +856,9 @@ function LiveInventory({ agent, host, preview }: { agent: string; host: HTMLElem
           <div className="live-inventory-link-footer">
             <div className="live-inventory-actions">
               <button type="button" className="live-inventory-text-action" onClick={() => setDialog('connect')}>Back</button>
-              {preview && !sources.some(source => source.id === EXTRA_SAMPLE.id) &&
+              {demoPublicLinks && links.trim() !== demoPublicLinks &&
                 <button type="button" className="live-inventory-text-action" disabled={connecting || !loaded}
-                  onClick={() => void connectLinks(sheetUrl(EXTRA_SAMPLE.id))}>Use example sheet</button>}
+                  onClick={() => setLinks(demoPublicLinks)}>Use example links</button>}
             </div>
             <button type="submit" className="live-inventory-primary" disabled={!loaded || connecting || !links.trim()}>
               {connecting ? 'Connecting…' : 'Connect sheets'}
@@ -777,7 +878,7 @@ function LiveInventory({ agent, host, preview }: { agent: string; host: HTMLElem
                 : <span className="live-inventory-link-state" data-state={['Needs attention', 'Not inventory', 'Google access required'].includes(attempt.status) ? 'attention' : 'working'}>{attempt.status}</span>}
               {['Needs attention', 'Not inventory', 'Google access required'].includes(attempt.status) && <>
                 {attempt.status === 'Not inventory' && <a href={INVENTORY_TEMPLATE_URL} download>Download template</a>}
-                {attempt.status === 'Google access required' && preview &&
+                {attempt.status === 'Google access required' &&
                   <button type="button" disabled={connecting} onClick={() => setDialog('google')}>Connect Google account</button>}
                 {attempt.id && <button type="button" disabled={connecting} onClick={() => void withConnectionProgress(async () => {
                   await readAttempt(attempt, attempts.length === 1);
@@ -791,12 +892,11 @@ function LiveInventory({ agent, host, preview }: { agent: string; host: HTMLElem
       {providerDialog && <InventoryDialog title={authorisedProviders.includes(providerDialog)
         ? `Connect a ${inventoryProviders[providerDialog].resource}` : `Connect your ${inventoryProviders[providerDialog].account} account`}
         close={() => setDialog(null)}>
-        <InventorySourcePicker key={providerDialog} provider={providerDialog} preview={preview}
-          previewUrl={`${PREVIEW_URL}&sourceProvider=${providerDialog}`}
+        <InventorySourcePicker key={providerDialog} provider={providerDialog}
           authorised={authorisedProviders.includes(providerDialog)}
           onAuthorise={() => setAuthorisedProviders(previous => [...previous, providerDialog])}
           connectedIds={sources.map(source => source.id)}
-          onPublicLink={link => { setDialog('public'); void connectLinks(link); }}
+          onPublicLink={link => { setAttempts([]); setLinks(''); setDialog('public'); void connectLinks(link); }}
           onConnect={(workbook, review) => {
             setDialog(null);
             void withConnectionProgress(() => connect(workbook, review.inventory));
@@ -804,7 +904,7 @@ function LiveInventory({ agent, host, preview }: { agent: string; host: HTMLElem
         <div className="live-inventory-connect-links">
           <button type="button" className="live-inventory-text-action" onClick={() => setDialog('connect')}>Back to providers</button>
           {providerDialog === 'google' && <button type="button" className="live-inventory-text-action"
-            onClick={() => setDialog('public')}>Use a public link</button>}
+            onClick={openPublicDialog}>Use a public link</button>}
         </div>
       </InventoryDialog>}
       {selection && selectedWorkbook && <ChooseInventoryTab attempt={selection} close={() => setSelection(null)} connect={tab => withConnectionProgress(async () => {
