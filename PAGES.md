@@ -1,5 +1,58 @@
 # Antbuildz.AI Page Register
 
+## Emma public page preview · 19 December 2026
+
+Run `node preview/emma/start.mjs` alongside the original site on port 8081.
+Port 8082 hosts the homepage, `/ai-agent` and `/ai-webstore-suite`.
+Other page destinations remain on port 8081.
+
+- Removed the inline circular Emma avatars (`EmmaTitleBadge`) from all three
+  hero `<h1>` headings to keep B2B headline authority crisp and avoid overlay
+  pointer-interception issues on `/`.
+- Updated hero backgrounds and product cues on `/` and `/ai-webstore-suite`:
+  - Home (`/`): Replaced the hue-rotated cyan ribbon (`gold-ribbon.webp`) with a
+    bright `#F8F7FF` light industrial canvas gently layered over `/images/solution-rental.jpg`
+    boom-lift fleet imagery, plus a pinned 1-line `Webstore Discovery` source
+    bar (`/products/jlg-1250ajp`) inside the top of the glass JLG conversation.
+  - AI Webstore Suite (`/ai-webstore-suite`): Replaced `webstore-dusty-ochre-yard.jpg`
+    / `solution-dealers.jpg` with the bright `#F8F7FF` daylight modern industrial
+    showroom (`webstore-hero-showroom.jpg`, equipment framed along the far outer
+    edges with an open central skylight/floor) and dark navy `#0F172A` / slate
+    `#475569` hero & header typography behind the glass Webstore storyboard and Emma.
+- Updated `/ai-agent` hero vertical clearance (`min-height` / bottom padding)
+  so the below-the-fold `IntroVideo` corporate presenter card sits cleanly
+  below the 900px hero fold, and added a 1-line storefront brand clarity note
+  (`Your brand on your site: deploy with your company logo, approved specs & human handover rules`).
+- All three hero banners feature Google Flow–generated transparent animated
+  Emma WebP loops (`emma-hero-home-anim.webp`, `emma-hero-agent-anim.webp`,
+  `emma-hero-webstore-anim.webp`, derived from `Omni 1.2 Flash` 720p clips with
+  row-aware studio alpha matting and static reduced-motion posters) with
+  height-reactive, sole-locked neutral-dark contact occlusion + ambient shadows
+  that blend directly onto each hero surface without a separate sticker oval:
+  - Home (`/`): Emma waves and gestures toward the glass JLG conversation.
+  - AI Agent (`/ai-agent`): Emma listens thoughtfully, nods and presents toward
+    the live phone conversation.
+  - AI Webstore Suite (`/ai-webstore-suite`): Emma showcases the Webstore demo
+    alongside a stage-synced status pill (`Enriching specs from models`,
+    `Publishing SEO & AI pages`, `Guiding buyers in chat`).
+- All three closing CTA boxes before the footer use calm, helpful enlarged
+  upper-body Emma poses anchored cleanly to the bottom edge (replacing
+  `emma-action-laugh.webp` and legacy human stock portraits):
+  - Home (`#meet-aria`): Enlarged Emma reading a catalogue (`emma-action-read.webp`)
+    with `Specs · Verified` and `Live Inventory` floating pills on a warm cream panel.
+  - AI Agent (`.ws-cta-section`): Removed the legacy human photograph and
+    replaced it with enlarged Emma presenting (`emma-action-present.webp`) on a
+    frosted warehouse split-stage with `24/7 Quote Capture` and `Human Handover` pills.
+  - AI Webstore Suite: Enlarged Emma checking specs on a tablet
+    (`emma-action-tablet.webp`, matted from `11-expanded-profiles/05-Checking-Tablet-Specs.jpg`)
+    beside non-overlapping `ETV 216i` and `GBH 2-26 DRE` product discovery cards
+    on a violet-gold panel.
+
+Verified in headless Chromium at 1440×900 and 390×844 across all three routes:
+zero horizontal overflow, zero page errors, zero broken images, clean `Webstore Discovery`
+navigation bar and `Your brand on your site` clarity note confirmed, and `8081`
+left untouched. No live chat or trial was submitted.
+
 ## Brand and product discovery positioning · 19 November 2026
 
 Home presents both customer conversations and product discovery, with the
@@ -4077,3 +4130,9 @@ remain outstanding; no deployment or product implementation changes were made.
 The report, exact failing URLs and referrers are in
 `audit/live-website-2026-12-04/Antbuildz-AI-Live-Website-Audit-2026-12-04.html`
 and `audit/live-website-2026-12-04/broken-links.csv`.
+
+### 17 December 2026 — Local AI Agent Console review
+
+`/console-review` opens Agent Setup in development only. The primary review action is **Review notes**, followed by a numbered explanation or the prioritised checklist. This standalone 13-destination prototype keeps General, AI Rules and Chat Appearance together under Agent Setup. It uses illustrative data, scripted replies and in-memory edits that reset on reload. Product Data is a proposed record view. Production source visibility remains unverified.
+
+The route is noindex and excluded from public navigation and discovery. After owner feedback, its layout was corrected to follow the live Console screenshot more closely, including its single-column setup, compact sidebar, avatar choices and tone cards. Headless Chromium checks covered navigation across all 13 views, review notes, setup edits, a sample knowledge entry, filtering and scripted chat. Fidelity and responsive behaviour were checked on desktop and at 1024, 390 and 360px. Both existing Console routes still rendered independently.

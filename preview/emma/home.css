@@ -1,0 +1,277 @@
+@font-face {
+  font-family: Jakarta;
+  src: url('./assets/jakarta.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url('./assets/inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --font-plus-jakarta-sans: Jakarta;
+  --font-inter: Inter;
+  --emma-portrait: url('./assets/emma-approved-portrait.webp');
+}
+
+
+#root.antbuildz-ai-home .is-homepage-overlay :is(.antbuildz-industries-menu__trigger,.bright-nav-product-link,.bright-nav-sign-in,.antbuildz-menu-trigger) {
+  color: var(--ink) !important;
+  text-shadow: none !important;
+}
+#root.antbuildz-ai-home .is-homepage-overlay .antbuildz-menu-trigger {
+  background: var(--clean) !important;
+  border: 1px solid var(--line) !important;
+}
+#root .ai-marketplace-hero-image { display: none; }
+#root.antbuildz-ai-home .ai-marketplace-hero-overlay {
+  background-color: var(--canvas);
+  background-image:
+    radial-gradient(56% 54% at 76% 52%, rgb(255 245 208 / 68%) 0%, rgb(248 247 255 / 42%) 56%, transparent 100%),
+    linear-gradient(96deg, rgb(248 247 255 / 97%) 0%, rgb(248 247 255 / 93%) 45%, rgb(248 247 255 / 72%) 76%, rgb(248 247 255 / 78%) 100%),
+    linear-gradient(180deg, rgb(248 247 255 / 88%) 0%, transparent 24%, transparent 78%, rgb(248 247 255 / 98%) 100%),
+    url('/images/solution-rental.jpg');
+  background-position: center, center, center, right 64%;
+  background-size: cover, cover, cover, cover;
+  filter: none;
+  pointer-events: none;
+}
+#root .ai-marketplace-hero-copy :is(.ai-hero-line,h1,.antbuildz-ai-home-eyebrow,.antbuildz-ai-home-description) {
+  color: var(--ink) !important;
+  text-shadow: none;
+}
+#root .ai-marketplace-hero-copy .antbuildz-ai-home-description {
+  color: var(--body) !important;
+}
+#root .ai-marketplace-hero-copy h1 .ai-hero-line:first-child {
+  width: fit-content;
+  background: linear-gradient(transparent 83%,var(--yellow) 83% 96%,transparent 96%);
+}
+#root .antbuildz-home-hero-actions a:not(:first-child) {
+  color: var(--ink) !important;
+  border-color: rgb(15 23 42 / 18%) !important;
+  background: var(--clean) !important;
+}
+#root .antbuildz-home-hero-actions a:not(:first-child):hover { background: var(--soft) !important; }
+
+/* Keep the public homepage's conversation, viewport and bubble dimensions.
+   The caption and mascot are positioned outside its scroll area. */
+@media (min-width:1180px) {
+  #root .ai-marketplace-hero-stage { height: clamp(720px, 90svh, 864px) !important; }
+  #root .ai-marketplace-hero-copy {
+    top: 48% !important;
+    transform: translateY(-50%) !important;
+    --antbuildz-trial-hero-title-size: min(59px, calc((90vw - 522px) / 12.4));
+  }
+  #root .ai-marketplace-hero-copy .antbuildz-ai-home-description { max-width: min(44vw, 610px); }
+  #root .home-boomlift-floating.is-centre {
+    right: var(--public-frame-gutter);
+    bottom: 47%;
+    translate: 0 50%;
+  }
+}
+#root .home-boomlift-floating.is-centre {
+  background: linear-gradient(145deg, #ffffff91, #ffffff35 38%, #f8f7ff45 65%, #ffffff82);
+  outline: 1px solid #ffffff96;
+  border-radius: 32px;
+  box-shadow: inset 1px 2px 3px #fff, inset -1px -2px 4px #ffffffba,
+    inset 0 0 18px #ffffff55, 0 24px 52px -18px #32245538, 0 4px 10px #3224550d;
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  backdrop-filter: blur(14px) saturate(145%);
+}
+#root .home-boomlift-floating.is-centre::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(125deg, #fff 5%, transparent 32%, #fff 55%, transparent 70%, #fff);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #root .home-boomlift-floating.is-centre { background: #ffffffeb; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  #root .home-boomlift-floating.is-centre { background: var(--canvas); backdrop-filter: none; }
+}
+#root .home-boom-viewport {
+  border-radius: 30px;
+  mask-image: linear-gradient(transparent, #000 15px, #000 calc(100% - 10px), transparent);
+}
+#root .home-boom-zoom { border-radius: 30px; }
+#root .home-boom-thread { color: var(--ink); }
+#root .home-boom-question, #root .home-boom-answer {
+  outline: 1px solid #ffffffae;
+  box-shadow: inset 0 1px 2px #fff9, 0 3px 9px #33214c09;
+}
+#root .home-boom-question {
+  background: linear-gradient(140deg, #fff1b5cd, #ffc501a6);
+}
+#root .home-boom-answer { background: #ffffffa8; border-bottom-left-radius: 5px; }
+#root .home-boom-details table { background: #ffffff96; }
+#root .home-boom-details th { color: var(--ink); background: #eae9f6; }
+#root .home-boom-details td { border-color: var(--line); }
+#root :is(.home-boom-details td,.home-boom-working,.home-boom-note) { color: var(--body); }
+#root .home-boom-details a { color: var(--ink); border-color: var(--line); }
+
+.emma-greeting {
+  position: absolute;
+  inset: auto 4px calc(100% + 8px);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding-left: 8px;
+  color: var(--ink);
+  font: 500 15px/1.4 var(--font-heading);
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.emma-greeting strong { font-weight: 800; }
+.emma-greeting::before {
+  content: '';
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--emma-portrait) center / cover;
+}
+.emma-demo-visible [data-antbuildz-ai-open]:not(:focus-visible) { visibility: hidden; }
+.emma-open {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  margin-left: auto;
+  color: var(--ink);
+  border: 1px solid #fff;
+  background: #ffffff87;
+  box-shadow: inset 0 1px 2px white, 0 3px 9px #21194113;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.emma-open:is(:hover,:focus-visible) { background: #fff1b9; }
+.emma-open:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+/* 1-line Webstore Discovery source bar inside the Homepage hero chat card */
+.emma-webstore-dna {
+  order: -1;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 14px;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid rgb(15 23 42 / 7%);
+  background: linear-gradient(90deg, rgb(255 255 255 / 78%), rgb(248 247 255 / 72%));
+  border-radius: 30px 30px 0 0;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  font: 600 12px/1.2 var(--font-body);
+  flex: none;
+}
+.emma-webstore-dna:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+.emma-webstore-dna:hover {
+  background: linear-gradient(90deg, rgb(255 251 235 / 92%), rgb(241 239 248 / 88%));
+}
+.emma-webstore-dna__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.emma-webstore-dna__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3b82f6;
+  box-shadow: 0 0 0 3px rgb(59 130 246 / 18%);
+  flex: none;
+}
+.emma-webstore-dna__label {
+  color: var(--muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.emma-webstore-dna__url {
+  margin-left: auto;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 90%);
+  border: 1px solid rgb(15 23 42 / 10%);
+  color: var(--ink);
+  font: 600 11px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: nowrap;
+}
+#root .home-boom-viewport {
+  border-radius: 0 0 30px 30px;
+}
+#root #meet-aria.antbuildz-inventory-agent-card .aria-sales-agent-cta__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 36%);
+  align-items: center;
+  gap: 5%;
+  padding: clamp(34px,5vw,72px);
+  min-height: 0;
+}
+#root #meet-aria.antbuildz-inventory-agent-card .aria-sales-agent-cta__panel::after { display: none; }
+#root #meet-aria.antbuildz-inventory-agent-card .aria-sales-agent-cta__copy {
+  grid-area: 1/1;
+  width: auto;
+  max-width: 100%;
+  padding: 0;
+}
+#root #meet-aria.antbuildz-inventory-agent-card h2 {
+  width: auto !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  text-wrap: balance;
+}
+#root #meet-aria.antbuildz-inventory-agent-card .aria-sales-agent-cta__background { display: none; }
+#root #meet-aria .aria-sales-agent-cta__name { display: none; }
+@media (max-width:1179px) {
+  /* Reserve room for the caption without changing the chat's containing block. */
+  #root .ai-marketplace-hero-stage {
+    --emma-space: 70px;
+    box-sizing: content-box;
+    padding-bottom: var(--emma-space);
+    overflow: hidden;
+  }
+  #root .ai-marketplace-hero-stage > .ai-marketplace-hero { overflow: visible; }
+  #root .ai-marketplace-hero-overlay { bottom: calc(-1 * var(--emma-space)); height: auto; }
+  #root .home-boomlift-floating.is-centre { translate: 0 52px; }
+}
+@media (max-width:767px) {
+  #root .ai-marketplace-hero-stage { --emma-space: 148px; }
+  #root.antbuildz-ai-home .ai-marketplace-hero-overlay {
+    background-image:
+      linear-gradient(180deg, rgb(248 247 255 / 97%) 0%, rgb(248 247 255 / 93%) 48%, rgb(248 247 255 / 72%) 78%, rgb(248 247 255 / 92%) 100%),
+      url('/images/solution-rental.jpg');
+    background-size: cover, cover;
+    background-position: center, 68% bottom;
+  }
+  .emma-greeting { padding-left: 4px; font-size: 14px; }
+  .emma-webstore-dna { padding: 9px 12px; gap: 6px; font-size: 11px; }
+  .emma-webstore-dna__label { display: none; }
+  #root #meet-aria.antbuildz-inventory-agent-card .aria-sales-agent-cta__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 28px 20px;
+  }
+  #root #meet-aria.antbuildz-inventory-agent-card .aria-sales-agent-cta__copy { text-align: center; }
+  #root #meet-aria.antbuildz-inventory-agent-card .aria-sales-agent-cta__copy p { text-align: center !important; text-wrap: pretty; }
+}
+
+@media (max-width: 767px) and (max-height: 640px) {
+  #root .ai-marketplace-hero-stage { --emma-space: 192px; }
+}

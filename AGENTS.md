@@ -36,6 +36,7 @@
 - Buttons are pill-shaped and at least 54px high for primary marketing actions.
 - Large software visuals use approximately 28px radii; marketing cards use 22–24px radii with subtle borders and soft shadows.
 - Use industrial photography and real product/interface mock-ups. Do not replace them with generic stock technology graphics.
+- **Emma Mascot & Consistency Kit (Dec 18, 2026):** Whenever creating, editing, animating, or reviewing any Antbuildz.AI mascot artwork, hero/section graphics, or video featuring **Emma** (Antbuildz.AI's female golden-yellow `#FFC501` plush mascot), load the `emma-consistency-kit` skill and condition strictly on `/Volumes/AI-Work/Media/Antbuildz/Emma-Consistency-Kit/` (`character.json`, `01-model/`, `02-profiles/`, `08-cutouts/`). Preserve plain forehead (**no eyebrows**), two short `#E3180A` red antennae with yellow tips, dark cocoa oval eyes, coral cheek dashes, cream belly, longer mitten paws, tiny tucked-in yellow feet, label-free body, and two-tooth open smile. Never invent an off-model mascot or ship browser mesh-distorted motion clips (`09-motion/*.mp4` are timing references only; use Google Flow or crisp sprite compositing for animation).
 - Reuse the shared Header, Footer, section intro, CTA, Webstore, Agent, and Console patterns before creating new variations.
 - Keep public marketing visuals separate from the darker operational AI Agent Console visual language.
 

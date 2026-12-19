@@ -1,0 +1,179 @@
+ANTBUILDZ.AI — LIVE WEBSITE ERROR & SEO AUDIT
+4 December 2026 (Asia/Singapore)
+Production audit only. No code, production configuration or deployments changed.
+
+DECISION AND COVERAGE
+=====================
+
+Fix before calling the site SEO-clean: 36 linked URLs lead to errors (25 HTTP 404s and 11 HTTP 200 pages that become not-found screens). Eight industry pages additionally have conflicting canonical URLs.
+Checked 161 unique internal HTTP URLs discovered through the live sitemap, server HTML, rendered links and linked-page recursion. Rendered 108 distinct on-site requested URLs in Chromium, with 117 recorded page visits including repeated industry checks and one linked Marketplace redirect. Rendered all 62 sitemap pages and nine mobile layouts.
+The errors are outside the sitemap. Passing the sitemap alone would have missed them. This is exhaustive for the public URLs discovered during this crawl, not a guarantee about unlinked URLs, authenticated routes or future changes.
+
+WHAT PASSED
+===========
+
+- All 62 sitemap URLs returned HTTP 200 and rendered content rather than the not-found screen.
+- All 62 had unique initial-HTML titles and descriptions, a canonical URL, and no initial noindex directive. Eight then gained conflicting canonicals during JavaScript rendering, described below.
+- robots.txt, sitemap.xml and llms.txt returned 200. robots.txt permits crawling and references the correct sitemap.
+- HTTPS www redirects to the apex domain for the home page and pricing. The older HTTPS www TLS failure was not reproduced.
+- 68 unique same-origin assets referenced by server HTML returned 206 to ranged GET requests. All 15 unique external anchor destinations from server HTML returned 200 or 206. This external check was not an exhaustive crawl of every JavaScript-created outbound link.
+- All 62 sitemap pages had one visible H1 after rendering. No invalid JSON-LD JSON syntax was found in the rendered checks; this is not Google Rich Results eligibility validation.
+- Desktop checks used 1440 x 1000. Nine representative mobile pages at 390 x 844 had no horizontal overflow or error screen. Mobile navigation opened, and a Help Centre accordion expanded.
+
+PRIORITY 1 — RESTORE 11 BROKEN TUTORIALS
+========================================
+
+These URLs return HTTP 200 and contain tutorial text in the initial HTML, but a completed JavaScript render replaces the guide with “This page is no longer available”. They carry the title “Page Not Found | Antbuildz AI”, noindex metadata and no canonical URL. All 11 are visibly linked from /resources/getting-started; some are also linked from working Console articles.
+Impact: visitors cannot use the onboarding guides. noindex prevents their inclusion in Google Search once processed. The 200/error-screen mismatch has soft-404-style behaviour; its exact Search Console classification was not checked.
+Owner: frontend/router and production release owner. Align the deployed tutorial route registry, metadata generation and client/RSC rendering. Verify the production build, rather than assuming this local checkout matches deployment. Restore approved tutorials, unique metadata and one self-canonical; remove unintended noindex only for intended public guides. Add restored, indexable canonical tutorials to the sitemap.
+Acceptance: direct navigation, refresh and clicking the getting-started card all retain the actual guide after JavaScript completes. No not-found title/body; intended indexability verified in both initial and rendered HTML.
+- https://antbuildz.ai/resources/add-faq-knowledge
+- https://antbuildz.ai/resources/add-sop-and-policy-knowledge
+- https://antbuildz.ai/resources/ai-agent-console-payment-methods
+- https://antbuildz.ai/resources/choose-plan-and-sign-up
+- https://antbuildz.ai/resources/onboarding-troubleshooting
+- https://antbuildz.ai/resources/prepare-and-check-product-import
+- https://antbuildz.ai/resources/prepare-company-workspace
+- https://antbuildz.ai/resources/prepare-inventory-connection
+- https://antbuildz.ai/resources/quick-start-ai-agent
+- https://antbuildz.ai/resources/understand-usage-and-billing
+- https://antbuildz.ai/resources/webstore-onboarding-checklist
+
+PRIORITY 1 — REPAIR LIVE INDUSTRY LINKS
+=======================================
+
+13 additional 404 destinations were found through JavaScript-rendered links. They include 11 mistyped or obsolete article slugs and two old destinations, /webstore-2 and /insurance. These are user-visible links on industry pages, especially Manufacturers & OEMs. They were independently rechecked with curl and remained 404.
+Example: /who-we-serve/manufacturers-brands displays “Explore AI Webstore Suite” but sends visitors to /webstore-2 (404). Change that CTA to the verified /ai-webstore-suite.
+Owner: frontend/content. Update link sources to existing canonical articles after checking content intent. Add a permanent redirect where an old URL has a true replacement and may have backlinks. Restore a missing article when no equivalent exists; avoid blanket redirects to the homepage.
+Acceptance: every updated industry CTA and article link reaches relevant content with a final 200 response.
+- https://antbuildz.ai/insurance
+  Visible on: https://antbuildz.ai/who-we-serve/manufacturers-brands
+- https://antbuildz.ai/resources/how-ai-agent-helps-webstore-visitors-understand-products
+  Visible on: https://antbuildz.ai/who-we-serve/hardware-trade-supplies
+- https://antbuildz.ai/resources/how-ai-agent-learns-from-catalogue-website-pdfs-google-sheets-and-internal-documents
+  Visible on: https://antbuildz.ai/who-we-serve/building-engineering; https://antbuildz.ai/who-we-serve/manufacturers-brands
+- https://antbuildz.ai/resources/how-ai-agent-supports-rental-sales-spare-parts-and-service-enquiries
+  Visible on: https://antbuildz.ai/who-we-serve/parts-aftermarket; https://antbuildz.ai/who-we-serve/rental-businesses
+- https://antbuildz.ai/resources/what-ai-agent-can-and-cannot-do
+  Visible on: https://antbuildz.ai/who-we-serve/building-engineering
+- https://antbuildz.ai/resources/when-ai-should-hand-over-to-a-human
+  Visible on: https://antbuildz.ai/who-we-serve/hardware-trade-supplies; https://antbuildz.ai/who-we-serve/industrial-mro; https://antbuildz.ai/who-we-serve/manufacturers-brands; https://antbuildz.ai/who-we-serve/rental-businesses
+- https://antbuildz.ai/resources/why-a-product-catalogue-alone-is-not-enough
+  Visible on: https://antbuildz.ai/who-we-serve/hardware-trade-supplies
+- https://antbuildz.ai/resources/why-ai-agent-works-better-with-a-webstore
+  Visible on: https://antbuildz.ai/who-we-serve/dealers-distributors
+- https://antbuildz.ai/resources/why-antbuildz-ai-agent-is-built-for-complex-product-enquiries
+  Visible on: https://antbuildz.ai/who-we-serve/manufacturers-brands
+- https://antbuildz.ai/resources/why-b2b-product-knowledge-needs-structure
+  Visible on: https://antbuildz.ai/who-we-serve/industrial-mro; https://antbuildz.ai/who-we-serve/parts-aftermarket
+- https://antbuildz.ai/resources/why-industry-specific-ai-matters
+  Visible on: https://antbuildz.ai/who-we-serve/dealers-distributors; https://antbuildz.ai/who-we-serve/manufacturers-brands
+- https://antbuildz.ai/resources/why-product-data-quality-matters
+  Visible on: https://antbuildz.ai/who-we-serve/dealers-distributors; https://antbuildz.ai/who-we-serve/industrial-mro; https://antbuildz.ai/who-we-serve/parts-aftermarket; https://antbuildz.ai/who-we-serve/rental-businesses
+- https://antbuildz.ai/webstore-2
+  Visible on: https://antbuildz.ai/who-we-serve/manufacturers-brands
+
+PRIORITY 1 — REMOVE CONFLICTING CANONICALS ON 8 INDUSTRY PAGES
+==============================================================
+
+The server HTML starts with the correct antbuildz.ai canonical. After JavaScript, eight industry pages contain TWO different canonical tags: an old https://antbuildzai.com/<industry> URL and the intended https://antbuildz.ai/who-we-serve/<industry> URL. The browser also rewrites all eight canonical industry paths to legacy root-level paths; refreshing those root paths redirects back to /who-we-serve/.
+Impact: conflicting signals can prevent Google from reliably using the intended canonical URL. This audit does not establish that Google selected the wrong domain.
+Owner: frontend SEO/runtime. Stop the imported client bundle from injecting the old domain and rewriting these routes. Keep exactly one canonical on the approved antbuildz.ai URL before and after rendering. Keep titles, descriptions and Open Graph URLs aligned with that route.
+Acceptance: one canonical tag on each industry page after a fresh load and internal navigation; no antbuildzai.com canonical; the browser remains on the /who-we-serve/ path.
+- https://antbuildz.ai/who-we-serve/buggies-commercial-vehicles
+  Rendered canonical tags: https://antbuildzai.com/buggies-commercial-vehicles | https://antbuildz.ai/who-we-serve/buggies-commercial-vehicles
+- https://antbuildz.ai/who-we-serve/building-engineering
+  Rendered canonical tags: https://antbuildzai.com/building-engineering | https://antbuildz.ai/who-we-serve/building-engineering
+- https://antbuildz.ai/who-we-serve/dealers-distributors
+  Rendered canonical tags: https://antbuildzai.com/dealers-distributors | https://antbuildz.ai/who-we-serve/dealers-distributors
+- https://antbuildz.ai/who-we-serve/hardware-trade-supplies
+  Rendered canonical tags: https://antbuildzai.com/hardware-trade-supplies | https://antbuildz.ai/who-we-serve/hardware-trade-supplies
+- https://antbuildz.ai/who-we-serve/industrial-mro
+  Rendered canonical tags: https://antbuildzai.com/industrial-mro | https://antbuildz.ai/who-we-serve/industrial-mro
+- https://antbuildz.ai/who-we-serve/manufacturers-brands
+  Rendered canonical tags: https://antbuildzai.com/manufacturers-brands | https://antbuildz.ai/who-we-serve/manufacturers-brands
+- https://antbuildz.ai/who-we-serve/parts-aftermarket
+  Rendered canonical tags: https://antbuildzai.com/parts-aftermarket | https://antbuildz.ai/who-we-serve/parts-aftermarket
+- https://antbuildz.ai/who-we-serve/rental-businesses
+  Rendered canonical tags: https://antbuildzai.com/rental-businesses | https://antbuildz.ai/who-we-serve/rental-businesses
+
+PRIORITY 2 — SYNCHRONISE RESOURCES SERVER CONTENT AND HELP CENTRE LINKS
+=======================================================================
+
+The initial HTML of /resources contains 12 links that return real 404s. Its hydrated directory omits them. This mismatch still exposes stale links to initial-HTML crawlers and users before hydration. Two targets also remain in Help Centre answers, including the expanded “How do I test and improve my AI Agent?” answer, whose guide link was confirmed visible after expansion.
+Owner: content registry/frontend. Use the same approved route list for server fallback, rendered Resources and Help Centre. Restore intended guides or remove/replace obsolete links. The current sitemap omits these errors; do not add them until valid and intended for indexing.
+Acceptance: no served or rendered link targets a missing resource; expand affected FAQs and test their links.
+- https://antbuildz.ai/resources/ai-agent-console-billing
+  Server HTML referrers: https://antbuildz.ai/blogs; https://antbuildz.ai/resources
+- https://antbuildz.ai/resources/ai-agent-console-deals
+  Server HTML referrers: https://antbuildz.ai/blogs; https://antbuildz.ai/resources
+- https://antbuildz.ai/resources/ai-agent-console-integrations
+  Server HTML referrers: https://antbuildz.ai/blogs; https://antbuildz.ai/resources
+- https://antbuildz.ai/resources/ai-agent-console-inventory-management
+  Server HTML referrers: https://antbuildz.ai/blogs; https://antbuildz.ai/resources
+- https://antbuildz.ai/resources/ai-agent-console-invoices
+  Server HTML referrers: https://antbuildz.ai/blogs; https://antbuildz.ai/resources
+- https://antbuildz.ai/resources/ai-agent-console-leads
+  Server HTML referrers: https://antbuildz.ai/blogs; https://antbuildz.ai/resources
+- https://antbuildz.ai/resources/ai-agent-console-overview-dashboard
+  Server HTML referrers: https://antbuildz.ai/blogs; https://antbuildz.ai/resources
+- https://antbuildz.ai/resources/ai-agent-console-scenarios
+  Server HTML referrers: https://antbuildz.ai/blogs; https://antbuildz.ai/resources
+- https://antbuildz.ai/resources/how-ai-agents-improve-over-time
+  Server HTML referrers: https://antbuildz.ai/blogs; https://antbuildz.ai/help; https://antbuildz.ai/help/ai; https://antbuildz.ai/help/marketplace; https://antbuildz.ai/resources
+- https://antbuildz.ai/resources/how-to-improve-ai-agent-accuracy
+  Server HTML referrers: https://antbuildz.ai/blogs; https://antbuildz.ai/resources
+- https://antbuildz.ai/resources/how-to-test-ai-agent-responses
+  Server HTML referrers: https://antbuildz.ai/blogs; https://antbuildz.ai/help; https://antbuildz.ai/help/ai; https://antbuildz.ai/help/marketplace; https://antbuildz.ai/resources
+- https://antbuildz.ai/resources/when-ai-agents-should-hand-over-to-humans
+  Server HTML referrers: https://antbuildz.ai/blogs; https://antbuildz.ai/resources
+
+PRIORITY 2 — CORRECT HTTP WWW ROUTING
+=====================================
+
+http://www.antbuildz.ai/ returns 404 instead of redirecting to https://antbuildz.ai/. HTTPS www works and bare HTTP apex redirects successfully.
+Owner: hosting/domain owner. Configure an HTTP www permanent redirect to the equivalent HTTPS apex path, preserving query strings. This requires the project’s infrastructure approval process; no configuration was modified.
+Acceptance: http://www.antbuildz.ai/ and a representative inner path reach their HTTPS apex equivalent without a 404 or redirect loop.
+
+PRIORITY 3 — RESOURCES TOPIC NAVIGATION AND LEGACY IMAGE REQUESTS
+=================================================================
+
+Four tested Resources topic hash links selected the correct category. /resources#ai-console-features did not: it remained on “All articles”, even though Console feature guides exist. Repair this specific topic mapping. Missing HTML fragment IDs alone were not treated as broken links because this site uses JavaScript category selection.
+The homepage made 19 legacy cdn.antbuildz.com .webp requests that returned HTTP 200 with Content-Type text/html. Chromium blocked them with ERR_BLOCKED_BY_ORB. No broken visible DOM images remained at the recorded home check. Clean up the stale demo/preload requests or correct the CDN asset responses; this is a lower priority observation, not 19 additional broken pages.
+Thirteen sitemap routes also have duplicate rendered description tags: eight industry pages with different descriptions, and five other marketing routes with identical duplicated descriptions. Resolve the two metadata writers while fixing the canonical issue.
+
+VERIFICATION SCOPE AND LIMITS
+=============================
+
+Read-only GET requests, initial-HTML parsing, recursive internal-link discovery, independent failure rechecks and headless Chromium rendering were used. The browser was anonymous and task-owned; main Chrome and saved accounts were not used. Visual evidence includes desktop and mobile captures, a broken tutorial and the expanded Help Centre answer.
+No purchase, booking, account creation, message send or form submission was made. Authenticated Console functions, backend correctness, billing, actual Google index coverage, organic traffic loss and field Core Web Vitals were not verified. Login/trial/chat and Marketplace preview routes deliberately carry noindex; that alone was not classified as a defect. /signin and local-only /try-agent were not counted as broken live links because they were unlinked test probes. Two synthetic not-found probes correctly returned 404 and were also excluded.
+All eight industry pages changed their browser URL during rendering and gained the duplicate-domain canonical defect. The rental page initially exposed only the correct tag; a later complete render confirmed the second legacy-domain tag.
+The initial crawl used Python’s redirect handler, which did not follow 308 responses. All nine sampled 308 routes were subsequently checked with explicit 308 support and finished at HTTP 200; those redirects are not errors.
+The audit used earlier notes only to locate known checks; all reported failures and recovery claims above were reverified live on this audit date.
+
+RECOMMENDED FIX ORDER AND RELEASE CHECKS
+========================================
+
+1. Restore all 11 tutorials and correct the production routing/metadata mismatch.
+2. Fix industry CTAs and article URLs; remove the old-domain canonical injection on the eight pages.
+3. Reconcile server Resources, rendered Resources and Help Centre links; test direct loads and client navigation.
+4. Correct HTTP www routing through the existing approved infrastructure workflow.
+5. Correct the Console topic mapping, duplicate descriptions and stale CDN requests.
+6. Re-crawl every supplied failing URL and referrer after the approved release. Require zero unexplained linked 404s, zero 200/error screens, and one correct canonical per public page.
+7. After deployment, inspect representative repaired URLs in Search Console, submit the corrected sitemap and request indexing for important restored pages. Google recrawling and ranking changes are not immediate or guaranteed.
+
+EVIDENCE FILES
+==============
+
+broken-links.csv — all 36 linked error URLs, initial/rendered referrers and visibility at capture.
+canonical-issues.csv — eight pages and both conflicting canonical URLs.
+all-urls.csv — all 161 discovered internal HTTP URLs, including redirects, query variants and non-HTML resources.
+Raw response evidence, rendered DOM extracts, screenshots and browser ownership/cleanup receipts: /Volumes/AI-Work/Projects/Antbuildz/antbuildz-ai-website/audit/2026-12-04
+
+PRIMARY GOOGLE GUIDANCE
+=======================
+
+HTTP errors and 200 error pages: https://developers.google.com/crawling/docs/troubleshooting/http-status-codes
+noindex: https://developers.google.com/search/docs/crawling-indexing/block-indexing
+JavaScript rendering and consistent canonicals: https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
+Canonical troubleshooting: https://developers.google.com/search/docs/crawling-indexing/canonicalization-troubleshooting

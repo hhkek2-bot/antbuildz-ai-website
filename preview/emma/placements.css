@@ -1,0 +1,668 @@
+/* Preview-only portrait swap. The existing customer avatars and widget boxes
+   retain their layout and their own source assets. */
+#root :is(.antbuildz-emma-portrait, img[src$="/emma-sales-agent.jpg"]),
+[data-antbuildz-ai-open] img {
+  content: var(--emma-portrait);
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+}
+
+#root .dt-chat-avatar.antbuildz-emma-initials {
+  background-image: var(--emma-portrait) !important;
+  background-position: center;
+}
+
+/* ==========================================================================
+   1. Muse-Style Circular Animated Emma in Hero H1 (All 3 Routes)
+   ========================================================================== */
+
+#root .ai-marketplace-hero-copy h1 .ai-hero-line.emma-title-line-home {
+  position: relative;
+}
+
+.emma-title-avatar-slot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.04em;
+  height: 1.04em;
+  border-radius: 50%;
+  overflow: hidden;
+  vertical-align: -0.16em;
+  background: #fff8e4;
+  border: 2.5px solid #fff;
+  box-shadow:
+    0 8px 20px rgb(15 23 42 / 14%),
+    0 0 0 1px rgb(255 197 1 / 46%);
+  flex: none;
+  cursor: pointer;
+  transition: transform .28s cubic-bezier(.22, 1, .36, 1), box-shadow .28s ease;
+}
+
+.emma-title-avatar-slot.is-home {
+  position: absolute;
+  left: calc(100% + 0.22em);
+  top: 50%;
+  transform: translateY(-54%);
+}
+
+.emma-title-avatar-slot.is-agent {
+  margin-inline: 0.16em;
+}
+
+.emma-title-avatar-slot.is-webstore {
+  margin-left: 0.2em;
+  box-shadow:
+    0 10px 26px rgb(0 0 0 / 38%),
+    0 0 0 2px rgb(255 197 1 / 62%);
+}
+
+.emma-title-avatar-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.emma-title-poster,
+.emma-title-vid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  pointer-events: none;
+}
+
+.emma-title-poster {
+  z-index: 1;
+}
+
+.emma-title-vid--idle {
+  z-index: 2;
+}
+
+.emma-title-vid--hover {
+  z-index: 3;
+  opacity: 0;
+  transition: opacity .22s ease;
+}
+
+:is(h1:hover, .emma-title-avatar-slot:hover, .emma-title-avatar-slot:focus-visible) .emma-title-vid--hover {
+  opacity: 1;
+}
+
+.emma-title-avatar-slot:not(.is-home):is(:hover, h1:hover *) {
+  transform: scale(1.07);
+}
+
+.emma-title-avatar-slot.is-home:is(:hover, h1:hover *) {
+  transform: translateY(-54%) scale(1.07);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emma-title-vid {
+    display: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .emma-title-avatar-slot {
+    width: 0.98em;
+    height: 0.98em;
+    border-width: 2px;
+  }
+  .emma-title-avatar-slot.is-home {
+    left: calc(100% + 0.18em);
+  }
+}
+
+/* ==========================================================================
+   2. Grounded Floor + Shadow Base System
+   ========================================================================== */
+
+.emma-grounded {
+  position: relative;
+  display: block;
+  isolation: isolate;
+  width: var(--emma-width, 128px);
+  pointer-events: none;
+  flex: none;
+}
+
+.emma-grounded-picture {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+}
+
+.emma-grounded img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.emma-grounded-floor {
+  position: absolute;
+  inset: auto -10% -7%;
+  height: 18%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #fff6e0 18%, #f0dfbe 48%, rgb(240 223 190 / 60%) 62%, transparent 76%);
+}
+
+.emma-grounded-floor::after {
+  position: absolute;
+  inset: 36% 15% 26%;
+  content: '';
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgb(69 46 23 / 50%), rgb(69 46 23 / 22%) 46%, transparent 75%);
+  filter: blur(1px);
+}
+
+/* Hero animated WebPs embed real foot-tracking dual-layer contact shadows directly.
+   Closing cards crop Emma cleanly at the bottom edge as an enlarged upper-body portrait. */
+.emma-grounded:is([data-emma-placement="home-hero"], [data-emma-placement="agent-hero"], [data-emma-placement="webstore-hero"], [data-emma-placement="inventory"], [data-emma-placement="agent-closing"], [data-emma-placement="webstore-closing"]) .emma-grounded-floor {
+  display: none;
+}
+
+/* ==========================================================================
+   3. Hero Backgrounds, Brand Note & Grounded Emma Placements
+   ========================================================================== */
+
+/* Swap AI Webstore Suite hero to bright #F8F7FF modern industrial showroom with outer-edge machinery */
+#root:has(.webstore2-page) .is-homepage-overlay :is(.antbuildz-industries-menu__trigger, .bright-nav-product-link, .bright-nav-sign-in, .antbuildz-menu-trigger) {
+  color: var(--ink) !important;
+  text-shadow: none !important;
+}
+
+#root:has(.webstore2-page) .is-homepage-overlay .antbuildz-menu-trigger {
+  background: var(--clean) !important;
+  border: 1px solid var(--line) !important;
+}
+
+#root .webstore2-page > section:first-of-type {
+  background-color: #f8f7ff !important;
+  background-image:
+    linear-gradient(180deg, rgb(248 247 255 / 92%) 0%, rgb(248 247 255 / 58%) 26%, rgb(248 247 255 / 18%) 56%, rgb(248 247 255 / 94%) 100%),
+    radial-gradient(62% 48% at 50% 26%, rgb(248 247 255 / 80%) 0%, rgb(248 247 255 / 42%) 56%, transparent 100%),
+    url('./assets/webstore-hero-showroom.jpg') !important;
+  background-position: center, center, center top !important;
+  background-size: cover, cover, cover !important;
+  background-repeat: no-repeat !important;
+}
+
+#root .webstore2-page > section:first-of-type .ws2-hero-shell > .mkt-section-eyebrow {
+  color: var(--red, #e3180a) !important;
+  -webkit-text-fill-color: var(--red, #e3180a) !important;
+  text-shadow: none !important;
+}
+
+#root .webstore2-page > section:first-of-type .ws2-hero-shell > .ws2-hero-title,
+#root .webstore2-page > section:first-of-type .ws2-hero-shell .ws2-hero-title .mkt-gradient-text {
+  color: var(--ink, #0f172a) !important;
+  -webkit-text-fill-color: var(--ink, #0f172a) !important;
+  text-shadow: none !important;
+}
+
+#root .webstore2-page > section:first-of-type .ws2-hero-shell > :is(.ws2-hero-desc, .antbuildz-webstore-plan-note) {
+  color: var(--body, #475569) !important;
+  -webkit-text-fill-color: var(--body, #475569) !important;
+  text-shadow: none !important;
+}
+
+@media (max-width: 767px) {
+  #root .webstore2-page > section:first-of-type {
+    background-image:
+      linear-gradient(180deg, rgb(248 247 255 / 95%) 0%, rgb(248 247 255 / 82%) 42%, rgb(248 247 255 / 56%) 74%, rgb(248 247 255 / 96%) 100%),
+      url('./assets/webstore-hero-showroom.jpg') !important;
+    background-position: center, center top !important;
+  }
+}
+
+/* Give /ai-agent hero breathing room so IntroVideo doesn't peek sliced at 900px viewport */
+@media (min-width: 981px) {
+  #root [data-antbuildz-sales-agent] .bright-hero.antbuildz-public-hero-surface {
+    min-height: min(860px, 94svh);
+    padding-bottom: 104px;
+  }
+}
+
+.emma-brand-control-host {
+  margin-top: 16px;
+}
+
+.emma-brand-control-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 86%);
+  border: 1px solid rgb(15 23 42 / 9%);
+  box-shadow: 0 8px 20px -14px rgb(15 23 42 / 22%);
+  color: var(--body, #475569);
+  font: 500 13px/1.4 var(--font-body, Inter, sans-serif);
+  max-width: 100%;
+}
+
+.emma-brand-control-note strong {
+  color: var(--ink, #0f172a);
+  font-weight: 700;
+}
+
+.emma-brand-control-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgb(16 185 129 / 18%);
+  flex: none;
+}
+
+@media (max-width: 980px) {
+  .emma-brand-control-host {
+    order: 2;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 12px;
+  }
+  .emma-brand-control-note {
+    text-align: left;
+    border-radius: 16px;
+  }
+}
+
+.emma-grounded[data-emma-placement="home-hero"] {
+  --emma-width: clamp(128px, 11vw, 158px);
+  position: absolute;
+  z-index: 9;
+  left: 0;
+  bottom: 0;
+  translate: -92% 11%;
+}
+
+#root [data-antbuildz-sales-agent] .bright-hero-mockup-right > .emma-grounded[data-emma-placement="agent-hero"] {
+  --emma-width: clamp(134px, 11.4vw, 164px);
+  position: absolute;
+  z-index: 6;
+  right: calc(100% + 4px);
+  bottom: 38px;
+}
+
+.emma-webstore-story-host {
+  position: relative;
+}
+
+.emma-grounded[data-emma-placement="webstore-hero"] {
+  --emma-width: clamp(134px, 11.4vw, 162px);
+  position: absolute;
+  z-index: 25;
+  left: -34px;
+  bottom: -22px;
+}
+
+.emma-stage-pill {
+  position: absolute;
+  left: calc(100% - 14px);
+  bottom: 24px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  white-space: nowrap;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 95%);
+  border: 1px solid rgb(255 197 1 / 55%);
+  box-shadow: 0 10px 24px -8px rgb(15 23 42 / 34%);
+  color: var(--ink, #0f172a);
+  font: 600 12px/1.2 var(--font-heading, Jakarta, sans-serif);
+  letter-spacing: -0.01em;
+}
+
+.emma-stage-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffc501;
+  box-shadow: 0 0 0 3px rgb(255 197 1 / 28%);
+  flex: none;
+}
+
+/* ==========================================================================
+   4. Closing CTA Boxes Before Footer (Enlarged Upper-Body Variety)
+   ========================================================================== */
+
+/* --- Box 1: Homepage Inventory Reader (#meet-aria) --- */
+#root #meet-aria.antbuildz-inventory-agent-card .aria-sales-agent-cta__panel {
+  background: radial-gradient(circle at 82% 55%, #fff2cc 0%, #fffaf1 52%, #ffffff 100%) !important;
+  border: 1px solid rgb(255 197 1 / 38%) !important;
+  overflow: hidden;
+}
+
+.emma-grounded[data-emma-placement="inventory"] {
+  --emma-width: clamp(238px, 23vw, 312px);
+  grid-area: 1 / 2;
+  align-self: end;
+  justify-self: center;
+  margin-bottom: calc(-1 * clamp(34px, 5vw, 72px) - 86px);
+}
+
+/* --- Box 2: AI Agent Split Warehouse Stage (Replaces Human Lady) --- */
+#root [data-antbuildz-sales-agent] .antbuildz-sales-agent-cta-media.emma-agent-closing-stage {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 46% 52%, rgb(255 255 255 / 88%) 0%, rgb(241 239 248 / 82%) 56%, rgb(232 229 246 / 92%) 100%),
+    #f1eff8 !important;
+}
+
+#root [data-antbuildz-sales-agent] .antbuildz-sales-agent-cta-media.emma-agent-closing-stage > img.emma-agent-closing-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.2;
+  filter: saturate(0.72) contrast(0.95) blur(1.5px);
+}
+
+#root [data-antbuildz-sales-agent] .antbuildz-sales-agent-cta-media.emma-agent-closing-stage > .emma-grounded[data-emma-placement="agent-closing"] {
+  --emma-width: clamp(288px, 26vw, 368px);
+  position: relative;
+  z-index: 2;
+  margin-right: clamp(20px, 4vw, 60px);
+  margin-bottom: -94px;
+}
+
+#root [data-antbuildz-sales-agent] .antbuildz-sales-agent-cta-media.emma-agent-closing-stage > .emma-grounded img {
+  width: 100% !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
+
+/* --- Box 3: AI Webstore Suite Discovery Showcase --- */
+#root .webstore2-page section:has(> [data-emma-placement="webstore-closing"]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 38%);
+  align-items: center;
+  column-gap: clamp(20px, 4vw, 56px);
+  background-color: #faf8ff !important;
+  background-image:
+    radial-gradient(circle at 82% 52%, rgb(255 245 212 / 82%) 0%, transparent 48%),
+    linear-gradient(135deg, #ffffff 0%, #f4f1ff 65%, #fff9eb 100%) !important;
+  border-color: rgb(124 58 237 / 18%) !important;
+}
+
+#root .webstore2-page section:has(> [data-emma-placement="webstore-closing"]) > .max-w-6xl {
+  grid-area: 1 / 1;
+}
+
+#root .webstore2-page section > .emma-grounded[data-emma-placement="webstore-closing"] {
+  --emma-width: clamp(240px, 23vw, 308px);
+  display: block !important;
+  grid-area: 1 / 2;
+  align-self: end;
+  justify-self: center;
+  margin-bottom: calc(-1 * clamp(36px, 5vw, 62px) - 82px);
+}
+
+/* --- Box Accent Pills & Mini Cards (Distinct Per Closing Card) --- */
+.emma-box-accents {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.emma-float-chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  white-space: nowrap;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 96%);
+  border: 1px solid rgb(15 23 42 / 9%);
+  box-shadow: 0 10px 24px -10px rgb(15 23 42 / 22%);
+  color: var(--ink, #0f172a);
+  font: 600 12px/1.2 var(--font-heading, Jakarta, sans-serif);
+}
+
+.emma-chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+}
+.emma-chip-dot.is-gold { background: #ffc501; }
+.emma-chip-dot.is-green { background: #10b981; }
+.emma-chip-dot.is-blue { background: #3b82f6; }
+
+.emma-box-accents--inventory .emma-float-chip.is-top {
+  top: -22px;
+  right: -42px;
+}
+
+.emma-box-accents--inventory .emma-float-chip.is-bottom {
+  bottom: 118px;
+  left: -94px;
+}
+
+.emma-box-accents--agent .emma-float-chip.is-top {
+  top: -16px;
+  left: -76px;
+}
+
+.emma-box-accents--agent .emma-float-chip.is-bottom {
+  bottom: 114px;
+  right: -82px;
+}
+
+.emma-mini-card {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 11px 6px 7px;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 97%);
+  border: 1px solid rgb(124 58 237 / 14%);
+  box-shadow: 0 12px 26px -12px rgb(15 23 42 / 26%);
+  color: var(--ink, #0f172a);
+  text-align: left;
+}
+
+.emma-mini-card img {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 8px;
+  object-fit: contain;
+  background: #f8f7ff;
+  flex: none;
+}
+
+.emma-mini-card strong,
+.emma-mini-card small {
+  display: block;
+  white-space: nowrap;
+}
+
+.emma-mini-card strong {
+  font: 700 11px/1.2 var(--font-heading, Jakarta, sans-serif);
+}
+
+.emma-mini-card small {
+  font: 500 10px/1.2 var(--font-body, Inter, sans-serif);
+  color: var(--muted, #64748b);
+  margin-top: 2px;
+}
+
+.emma-box-accents--webstore .emma-mini-card.is-top {
+  top: 6px;
+  left: -116px;
+}
+
+.emma-box-accents--webstore .emma-mini-card.is-bottom {
+  bottom: 92px;
+  left: -186px;
+}
+
+/* ==========================================================================
+   5. Webstore Chat Stage Highlight + Responsive Rules
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  #root .webstore2-page [data-emma-highlight] img.antbuildz-emma-portrait[alt="Emma, AI Sales Agent"] {
+    animation: emma-portrait-highlight .72s ease-out 1;
+  }
+}
+
+@keyframes emma-portrait-highlight {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  38% { box-shadow: 0 0 0 4px rgb(255 197 1 / 56%); }
+}
+
+@media (max-width: 1279px) {
+  .emma-grounded[data-emma-placement="webstore-hero"] {
+    --emma-width: 118px;
+    left: 12px;
+    bottom: -10px;
+  }
+}
+
+@media (max-width: 1179px) {
+  .emma-grounded[data-emma-placement="home-hero"] {
+    --emma-width: 102px;
+    translate: -86% 14%;
+  }
+  .emma-grounded[data-emma-placement="inventory"] {
+    --emma-width: 248px;
+    margin-bottom: calc(-1 * clamp(34px, 5vw, 72px) - 72px);
+  }
+  #root [data-antbuildz-sales-agent] .antbuildz-sales-agent-cta-media.emma-agent-closing-stage > .emma-grounded[data-emma-placement="agent-closing"] {
+    --emma-width: 294px;
+    margin-bottom: -76px;
+  }
+  #root .webstore2-page section > .emma-grounded[data-emma-placement="webstore-closing"] {
+    --emma-width: 242px;
+    margin-bottom: calc(-1 * clamp(36px, 5vw, 62px) - 68px);
+  }
+  .emma-box-accents--inventory .emma-float-chip.is-top { top: -26px; right: -8px; }
+  .emma-box-accents--inventory .emma-float-chip.is-bottom { bottom: 102px; left: -66px; }
+  .emma-box-accents--agent .emma-float-chip.is-top { top: -24px; left: -24px; }
+  .emma-box-accents--agent .emma-float-chip.is-bottom { bottom: 92px; right: -26px; }
+  .emma-box-accents--webstore .emma-mini-card.is-top { top: -18px; left: -74px; }
+  .emma-box-accents--webstore .emma-mini-card.is-bottom { bottom: 86px; left: -142px; }
+}
+
+@media (max-width: 980px) {
+  #root [data-antbuildz-sales-agent] .bright-hero-mockup-right:has(> .emma-grounded) {
+    margin-bottom: 128px !important;
+  }
+
+  #root [data-antbuildz-sales-agent] .bright-hero-mockup-right > .emma-grounded[data-emma-placement="agent-hero"] {
+    --emma-width: 112px;
+    top: calc(100% + 4px);
+    bottom: auto;
+    right: auto;
+    left: 10px;
+  }
+
+  #root [data-antbuildz-sales-agent] .antbuildz-sales-agent-cta-media.emma-agent-closing-stage {
+    min-height: 256px;
+    padding: 24px 20px 0;
+    align-items: flex-end;
+  }
+
+  #root [data-antbuildz-sales-agent] .antbuildz-sales-agent-cta-media.emma-agent-closing-stage > .emma-grounded[data-emma-placement="agent-closing"] {
+    --emma-width: 268px;
+    margin-right: 0;
+    margin-bottom: -66px;
+  }
+
+  .emma-grounded[data-emma-placement="webstore-hero"] {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    margin: 18px auto 0;
+    --emma-width: 118px;
+  }
+
+  .emma-stage-pill {
+    left: calc(100% - 8px);
+    bottom: 22px;
+  }
+}
+
+@media (max-width: 767px) {
+  .emma-grounded[data-emma-placement="home-hero"] {
+    --emma-width: 92px;
+    translate: -4% 98%;
+  }
+
+  .emma-grounded[data-emma-placement="inventory"] {
+    --emma-width: 224px;
+    align-self: center;
+    margin-top: 6px;
+    margin-bottom: -78px;
+  }
+
+  .emma-box-accents {
+    display: none;
+  }
+
+  #root [data-antbuildz-sales-agent] .antbuildz-sales-agent-cta-media.emma-agent-closing-stage {
+    min-height: 215px;
+    padding: 20px 16px 0;
+  }
+
+  #root [data-antbuildz-sales-agent] .antbuildz-sales-agent-cta-media.emma-agent-closing-stage > .emma-grounded[data-emma-placement="agent-closing"] {
+    --emma-width: 236px;
+    margin-bottom: -58px;
+  }
+
+  #root .webstore2-page section:has(> [data-emma-placement="webstore-closing"]) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 24px;
+  }
+
+  #root .webstore2-page section:has(> [data-emma-placement="webstore-closing"]) > .max-w-6xl {
+    grid-area: 1 / 1;
+    margin-top: 0 !important;
+  }
+
+  #root .webstore2-page section > .emma-grounded[data-emma-placement="webstore-closing"] {
+    --emma-width: 220px;
+    grid-area: 2 / 1;
+    align-self: center;
+    margin-top: 4px;
+    margin-bottom: calc(-1 * clamp(36px, 5vw, 62px) - 78px);
+  }
+
+  .emma-stage-pill {
+    left: 50%;
+    bottom: -26px;
+    transform: translateX(-50%);
+  }
+
+  .emma-grounded[data-emma-placement="webstore-hero"] {
+    margin-bottom: 28px;
+  }
+}

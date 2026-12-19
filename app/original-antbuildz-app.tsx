@@ -2144,7 +2144,7 @@ function correctHomepage(root: HTMLElement) {
   heroCopy?.querySelector('.antbuildz-ai-home-intro')?.remove();
 
   const hero = root.querySelector<HTMLElement>('.ai-marketplace-hero');
-  if (hero) setupHomeHeroMedia(hero);
+  if (hero && !root.hasAttribute('data-static-home-hero')) setupHomeHeroMedia(hero);
   if (hero && !hero.querySelector('.antbuildz-home-hero-conversation')) {
     hero.appendChild(createHomeHeroConversation());
     HOME_BACKGROUND_CONVERSATIONS.forEach(({ messages, layer, label, summary, source }) => {
@@ -2196,8 +2196,9 @@ function correctHomeInventoryAgentCard(root: HTMLElement, isHomepage: boolean) {
   section.classList.toggle('antbuildz-inventory-agent-card', isHomepage);
   const image = section.querySelector<HTMLImageElement>('.aria-sales-agent-cta__background');
   if (image) {
-    image.src = copy.image;
-    image.alt = copy.imageAlt;
+    const useMascot = isHomepage && root.dataset.inventoryMascot;
+    image.src = useMascot || copy.image;
+    image.alt = useMascot ? 'Emma reading a product catalogue' : copy.imageAlt;
   }
   const eyebrow = section.querySelector<HTMLElement>('.aria-sales-agent-cta__eyebrow');
   if (eyebrow) {
@@ -2818,7 +2819,11 @@ function applyAntbuildzAiCorrections(root: HTMLElement) {
  * bundle. The source project remains untouched and this project owns its own
  * assets, so localhost:8081 does not depend on localhost:8080 at runtime.
  */
-export function OriginalAntbuildzApp({ className = '' }: { className?: string }) {
+export function OriginalAntbuildzApp({ className = '', staticHomeHero, inventoryMascot }: {
+  className?: string;
+  staticHomeHero?: boolean;
+  inventoryMascot?: string;
+}) {
   const [profileHost, setProfileHost] = useState<HTMLElement | null>(null);
   const [alertsCard, setAlertsCard] = useState<HTMLElement | null>(null);
   useEffect(() => {
@@ -3019,7 +3024,8 @@ export function OriginalAntbuildzApp({ className = '' }: { className?: string })
   }, []);
 
   return <>
-    <div id="root" className={`antbuildz-original-root ${className}`.trim()} />
+    <div id="root" className={`antbuildz-original-root ${className}`.trim()}
+      data-static-home-hero={staticHomeHero || undefined} data-inventory-mascot={inventoryMascot} />
     {profileHost && createPortal(<ConsoleAccountProfile alertsCard={alertsCard} />, profileHost)}
     <ConsoleLiveInventory />
   </>;

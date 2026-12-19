@@ -4,6 +4,7 @@
 
 # framework output
 /.next
+/.vinext
 /dist
 /out
 /preview-dist
