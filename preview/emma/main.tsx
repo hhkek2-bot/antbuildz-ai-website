@@ -1,62 +1,14 @@
-import { useEffect } from 'react';
-import { createPortal } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import '../../app/globals.css';
+import './fonts.css';
+import '../../app/flagship-emma.css';
 import { AiSalesAgentPage } from '../../app/ai-sales-agent-global-reach';
 import { OriginalAntbuildzApp } from '../../app/original-antbuildz-app';
 import { HomeEducation } from '../../app/home-education';
 import { WebstoreConceptPage } from '../../app/webstore-2-ai-webstore-preview/webstore-concept';
 import { AI_WEBSTORE_PAGE } from '../../app/webstore-2-ai-webstore-preview/preview-metadata';
 import { HOMEPAGE_SEO, HOMEPAGE_WEBPAGE } from '../../lib/homepage-seo';
-import { AgentBrandControlNote, AgentClosingCtaReplacer, EmmaPlacement, GroundedEmma, usePreviewTarget, WebstoreEmmaHighlight, WebstoreHeroEmma } from './placements';
-import './home.css';
-import './placements.css';
-
-function EmmaGreeting() {
-  const chat = usePreviewTarget('.home-boomlift-floating.is-centre');
-
-  useEffect(() => {
-    if (!chat) return;
-
-    const root = document.documentElement;
-    const observer = new IntersectionObserver(([entry]) => {
-      root.classList.toggle('emma-demo-visible', entry.isIntersecting);
-    });
-    observer.observe(chat);
-    return () => {
-      observer.disconnect();
-      root.classList.remove('emma-demo-visible');
-    };
-  }, [chat]);
-
-  return chat && createPortal(
-    <>
-      <GroundedEmma placement="home-hero" />
-      <div className="emma-greeting">
-        <span>Meet <strong>Emma</strong>, your AI sales agent</span>
-        <button className="emma-open" type="button" aria-label="Open AI agent chat"
-          onClick={() => document.querySelector<HTMLButtonElement>('[data-antbuildz-ai-open]')?.click()}>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
-            <path d="M3 21V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H8zM7 9h10M7 13h7" />
-          </svg>
-        </button>
-      </div>
-      <button
-        type="button"
-        className="emma-webstore-dna"
-        aria-label="Explore AI Webstore Suite product discovery"
-        onClick={() => window.location.assign('/ai-webstore-suite')}
-      >
-        <span className="emma-webstore-dna__badge">
-          <i className="emma-webstore-dna__dot" aria-hidden="true" />
-          <span>Webstore Discovery</span>
-        </span>
-        <span className="emma-webstore-dna__label">Google &amp; AI Search</span>
-        <code className="emma-webstore-dna__url">/products/jlg-1250ajp</code>
-      </button>
-    </>, chat,
-  );
-}
+import { FlagshipHomeEmma } from '../../app/flagship-emma';
 
 const productSeo = {
   '/ai-agent': {
@@ -75,8 +27,6 @@ const url = seo?.url ?? HOMEPAGE_SEO.url;
 document.title = title;
 document.querySelector<HTMLMetaElement>('meta[name="description"]')!.content = description;
 document.querySelector<HTMLLinkElement>('link[rel="canonical"]')!.href = seo ? url : url + '/';
-// Match the Webstore component's metadata observer. The preview server's
-// X-Robots-Tag still blocks indexing across all three preview routes.
 if (pathname === '/ai-webstore-suite') {
   document.querySelector<HTMLMetaElement>('meta[name="robots"]')!.content = 'index, follow';
 }
@@ -91,8 +41,6 @@ for (const [name, value] of Object.entries({
   document.head.appendChild(meta);
 }
 
-// The preview route selects a full page, so navigation between different
-// documents must leave the imported site's client router.
 document.addEventListener('click', event => {
   const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null;
   if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
@@ -121,21 +69,16 @@ const schema = seo ? {
 createRoot(document.getElementById('emma-preview')!).render(
   <>
     <script id="route-jsonld" type="application/ld+json">{JSON.stringify(schema)}</script>
-    {pathname === '/ai-agent' ? <>
+    {pathname === '/ai-agent' ? (
       <AiSalesAgentPage />
-      <AgentBrandControlNote />
-      <EmmaPlacement target="[data-antbuildz-sales-agent] .bright-hero-mockup-right" placement="agent-hero" />
-      <AgentClosingCtaReplacer />
-    </> : pathname === '/ai-webstore-suite' ? <>
+    ) : pathname === '/ai-webstore-suite' ? (
       <WebstoreConceptPage />
-      <WebstoreHeroEmma />
-      <EmmaPlacement target=".webstore2-page section:has(> .ws2-final-cta-grid)" placement="webstore-closing" />
-      <WebstoreEmmaHighlight />
-    </> : <>
-      <OriginalAntbuildzApp staticHomeHero />
-      <HomeEducation />
-      <EmmaGreeting />
-      <EmmaPlacement target="#meet-aria.antbuildz-inventory-agent-card .aria-sales-agent-cta__panel" placement="inventory" />
-    </>}
+    ) : (
+      <>
+        <OriginalAntbuildzApp staticHomeHero />
+        <HomeEducation />
+        <FlagshipHomeEmma />
+      </>
+    )}
   </>,
 );

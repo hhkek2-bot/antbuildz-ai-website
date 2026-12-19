@@ -381,7 +381,22 @@
   height: 46px;
   border-radius: 50%;
   object-fit: cover;
-  object-position: 50% 22%;
+  object-position: center;
+}
+.agentRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 92%;
+}
+.bubbleAvatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  flex: none;
+  margin-top: 6px;
 }
 .identity h1 {
   font-size: 1.33rem;

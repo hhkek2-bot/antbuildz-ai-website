@@ -1,0 +1,991 @@
+/* ==========================================================================
+   Flagship 3-Page Emma Mascot & Hero Architecture (/, /ai-agent, /ai-webstore-suite)
+   ========================================================================== */
+
+/* 1. Homepage (/) Bright #F8F7FF Hero + Glass Chat + Webstore Discovery Bar */
+#root.antbuildz-ai-home .is-homepage-overlay :is(.antbuildz-industries-menu__trigger, .bright-nav-product-link, .bright-nav-sign-in, .antbuildz-menu-trigger) {
+  color: var(--ink) !important;
+  text-shadow: none !important;
+}
+
+#root.antbuildz-ai-home .is-homepage-overlay .antbuildz-menu-trigger {
+  background: var(--clean) !important;
+  border: 1px solid var(--line) !important;
+}
+
+#root.antbuildz-ai-home .ai-marketplace-hero-image,
+#root.antbuildz-ai-home .antbuildz-home-hero-video {
+  display: none !important;
+}
+
+#root.antbuildz-ai-home .ai-marketplace-hero-overlay {
+  background-color: var(--canvas);
+  background-image:
+    radial-gradient(56% 54% at 76% 52%, rgb(255 245 208 / 68%) 0%, rgb(248 247 255 / 42%) 56%, transparent 100%),
+    linear-gradient(96deg, rgb(248 247 255 / 97%) 0%, rgb(248 247 255 / 93%) 45%, rgb(248 247 255 / 72%) 76%, rgb(248 247 255 / 78%) 100%),
+    linear-gradient(180deg, rgb(248 247 255 / 88%) 0%, transparent 24%, transparent 78%, rgb(248 247 255 / 98%) 100%),
+    url('/images/solution-rental.jpg');
+  background-position: center, center, center, right 64%;
+  background-size: cover, cover, cover, cover;
+  filter: none;
+  pointer-events: none;
+}
+
+#root.antbuildz-ai-home .ai-marketplace-hero-copy :is(.ai-hero-line, h1, .antbuildz-ai-home-eyebrow, .antbuildz-ai-home-description) {
+  color: var(--ink) !important;
+  text-shadow: none;
+}
+
+#root.antbuildz-ai-home .ai-marketplace-hero-copy .antbuildz-ai-home-description {
+  color: var(--body) !important;
+}
+
+#root.antbuildz-ai-home .ai-marketplace-hero-copy h1 .ai-hero-line:first-child {
+  width: fit-content;
+  background: linear-gradient(transparent 83%, var(--yellow) 83% 96%, transparent 96%);
+}
+
+#root.antbuildz-ai-home .antbuildz-home-hero-actions a:not(:first-child) {
+  color: var(--ink) !important;
+  border-color: rgb(15 23 42 / 18%) !important;
+  background: var(--clean) !important;
+}
+
+#root.antbuildz-ai-home .antbuildz-home-hero-actions a:not(:first-child):hover {
+  background: var(--soft) !important;
+}
+
+@media (min-width: 1180px) {
+  #root.antbuildz-ai-home .ai-marketplace-hero-stage {
+    height: clamp(720px, 90svh, 864px) !important;
+  }
+
+  #root.antbuildz-ai-home .ai-marketplace-hero-copy {
+    top: 48% !important;
+    transform: translateY(-50%) !important;
+    --antbuildz-trial-hero-title-size: min(59px, calc((90vw - 522px) / 12.4));
+  }
+
+  #root.antbuildz-ai-home .ai-marketplace-hero-copy .antbuildz-ai-home-description {
+    max-width: min(44vw, 610px);
+  }
+
+  #root.antbuildz-ai-home .home-boomlift-floating.is-centre {
+    right: var(--public-frame-gutter);
+    bottom: 47%;
+    translate: 0 50%;
+  }
+}
+
+#root.antbuildz-ai-home .home-boomlift-floating.is-centre {
+  background: linear-gradient(145deg, #ffffff91, #ffffff35 38%, #f8f7ff45 65%, #ffffff82);
+  outline: 1px solid #ffffff96;
+  border-radius: 32px;
+  box-shadow:
+    inset 1px 2px 3px #fff,
+    inset -1px -2px 4px #ffffffba,
+    inset 0 0 18px #ffffff55,
+    0 24px 52px -18px #32245538,
+    0 4px 10px #3224550d;
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  backdrop-filter: blur(14px) saturate(145%);
+}
+
+#root.antbuildz-ai-home .home-boomlift-floating.is-centre::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(125deg, #fff 5%, transparent 32%, #fff 55%, transparent 70%, #fff);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #root.antbuildz-ai-home .home-boomlift-floating.is-centre {
+    background: #ffffffeb;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  #root.antbuildz-ai-home .home-boomlift-floating.is-centre {
+    background: var(--canvas);
+    backdrop-filter: none;
+  }
+}
+
+#root.antbuildz-ai-home .home-boom-viewport {
+  border-radius: 0 0 30px 30px;
+  mask-image: linear-gradient(transparent, #000 15px, #000 calc(100% - 10px), transparent);
+}
+
+#root.antbuildz-ai-home .home-boom-zoom { border-radius: 30px; }
+#root.antbuildz-ai-home .home-boom-thread { color: var(--ink); }
+
+#root.antbuildz-ai-home .home-boom-question,
+#root.antbuildz-ai-home .home-boom-answer {
+  outline: 1px solid #ffffffae;
+  box-shadow: inset 0 1px 2px #fff9, 0 3px 9px #33214c09;
+}
+
+#root.antbuildz-ai-home .home-boom-question {
+  background: linear-gradient(140deg, #fff1b5cd, #ffc501a6);
+}
+
+#root.antbuildz-ai-home .home-boom-answer {
+  background: #ffffffa8;
+  border-bottom-left-radius: 5px;
+}
+
+#root.antbuildz-ai-home .home-boom-details table { background: #ffffff96; }
+#root.antbuildz-ai-home .home-boom-details th { color: var(--ink); background: #eae9f6; }
+#root.antbuildz-ai-home .home-boom-details td { border-color: var(--line); }
+#root.antbuildz-ai-home :is(.home-boom-details td, .home-boom-working, .home-boom-note) { color: var(--body); }
+#root.antbuildz-ai-home .home-boom-details a { color: var(--ink); border-color: var(--line); }
+
+.emma-greeting {
+  position: absolute;
+  inset: auto 4px calc(100% + 8px);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding-left: 8px;
+  color: var(--ink);
+  font: 500 15px/1.4 var(--font-heading);
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+
+.emma-greeting strong { font-weight: 800; }
+
+.emma-greeting::before {
+  content: '';
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 50%;
+  background: url('/images/emma/emma-approved-portrait.webp') center / cover no-repeat;
+}
+
+.emma-demo-visible [data-antbuildz-ai-open]:not(:focus-visible) { visibility: hidden; }
+
+.emma-open {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  margin-left: auto;
+  color: var(--ink);
+  border: 1px solid #fff;
+  background: #ffffff87;
+  box-shadow: inset 0 1px 2px white, 0 3px 9px #21194113;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.emma-open:is(:hover, :focus-visible) { background: #fff1b9; }
+.emma-open:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+.emma-webstore-dna {
+  order: -1;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 14px;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid rgb(15 23 42 / 7%);
+  background: linear-gradient(90deg, rgb(255 255 255 / 78%), rgb(248 247 255 / 72%));
+  border-radius: 30px 30px 0 0;
+  color: var(--ink);
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  font: 600 12px/1.2 var(--font-body);
+  flex: none;
+}
+
+.emma-webstore-dna:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+
+.emma-webstore-dna:hover {
+  background: linear-gradient(90deg, rgb(255 251 235 / 92%), rgb(241 239 248 / 88%));
+}
+
+.emma-webstore-dna__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.emma-webstore-dna__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3b82f6;
+  box-shadow: 0 0 0 3px rgb(59 130 246 / 18%);
+  flex: none;
+}
+
+.emma-webstore-dna__label {
+  color: var(--muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.emma-webstore-dna__url {
+  margin-left: auto;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 90%);
+  border: 1px solid rgb(15 23 42 / 10%);
+  color: var(--ink);
+  font: 600 11px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: nowrap;
+}
+
+/* 2. Grounded Emma Base & Hero Animated Placements */
+.emma-grounded {
+  position: relative;
+  display: block;
+  isolation: isolate;
+  width: var(--emma-width, 128px);
+  pointer-events: none;
+  flex: none;
+}
+
+.emma-grounded-picture {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+}
+
+.emma-grounded img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.emma-grounded[data-emma-placement="home-hero"] {
+  --emma-width: clamp(128px, 11vw, 158px);
+  position: absolute;
+  z-index: 9;
+  left: 0;
+  bottom: 0;
+  translate: -92% 11%;
+}
+
+/* 3. AI Agent (/ai-agent) Hero Clearance, Brand Note & Interactive Phone Demo */
+@media (min-width: 981px) {
+  #root [data-antbuildz-sales-agent] .bright-hero.antbuildz-public-hero-surface {
+    min-height: min(860px, 94svh);
+    padding-bottom: 104px;
+  }
+}
+
+.emma-brand-control-host {
+  margin-top: 16px;
+}
+
+.emma-brand-control-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 88%);
+  border: 1px solid rgb(15 23 42 / 9%);
+  box-shadow: 0 8px 20px -14px rgb(15 23 42 / 22%);
+  color: var(--body, #475569);
+  font: 500 13px/1.4 var(--font-body, Inter, sans-serif);
+  max-width: 100%;
+}
+
+.emma-brand-control-note strong {
+  color: var(--ink, #0f172a);
+  font-weight: 700;
+}
+
+.emma-brand-control-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgb(16 185 129 / 18%);
+  flex: none;
+}
+
+#root [data-antbuildz-sales-agent] .bright-hero-mockup-right > .emma-grounded[data-emma-placement="agent-hero"] {
+  --emma-width: clamp(134px, 11.4vw, 164px);
+  position: absolute;
+  z-index: 6;
+  right: calc(100% + 4px);
+  bottom: 38px;
+}
+
+#root [data-antbuildz-sales-agent] .bright-hero-mockup-right:has(> .emma-agent-interactive-demo) {
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+#root [data-antbuildz-sales-agent] .emma-agent-interactive-demo {
+  position: relative !important;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  height: auto !important;
+  min-height: 520px;
+  max-height: none !important;
+  overflow: hidden;
+  border-radius: 26px;
+}
+
+.emma-agent-interactive-demo .bright-chat-title img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.emma-agent-scenario-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 7px 11px;
+  border-bottom: 1px solid rgb(15 23 42 / 7%);
+  background: rgb(255 255 255 / 42%);
+}
+
+.emma-agent-scenario-tab {
+  flex: 1;
+  min-height: 28px;
+  padding: 4px 8px;
+  border: 1px solid rgb(15 23 42 / 10%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 72%);
+  color: var(--body, #475569);
+  font: 600 11px/1.2 var(--font-heading, Jakarta, sans-serif);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+
+.emma-agent-scenario-tab:hover {
+  background: #fff;
+  color: var(--ink, #0f172a);
+}
+
+.emma-agent-scenario-tab.is-active {
+  background: var(--ink, #0f172a);
+  border-color: var(--ink, #0f172a);
+  color: #fff;
+}
+
+.emma-agent-scenario-tab:focus-visible,
+.emma-agent-try-link:focus-visible {
+  outline: 2px solid var(--blue, #3b82f6);
+  outline-offset: 2px;
+}
+
+.emma-agent-chat-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: visible;
+  padding: 9px 11px 10px !important;
+  gap: 7px !important;
+}
+
+#root .emma-agent-chat-body .bright-chat-msg {
+  font-size: 11.5px;
+  line-height: 1.38;
+}
+
+#root .emma-agent-chat-body .bright-chat-msg-user {
+  background: linear-gradient(135deg, #fff3c4, #ffe17d);
+  border: 1px solid rgb(255 197 1 / 46%);
+  border-radius: 14px 14px 4px 14px;
+  padding: 7px 10px;
+  color: var(--ink, #0f172a);
+  font-weight: 500;
+}
+
+#root .emma-agent-chat-body .bright-chat-msg-ai {
+  background: rgb(255 255 255 / 92%);
+  border: 1px solid rgb(15 23 42 / 7%);
+  border-radius: 4px 14px 14px 14px;
+  padding: 7px 10px;
+  color: var(--ink, #0f172a);
+}
+
+.emma-agent-ai-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.emma-agent-reply-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  flex: none;
+  margin-top: 4px;
+  box-shadow: 0 2px 6px rgb(15 23 42 / 12%);
+}
+
+.emma-agent-rule-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 6px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgb(59 130 246 / 11%);
+  border: 1px solid rgb(59 130 246 / 22%);
+  color: #1d4ed8;
+  font: 600 10px/1.25 var(--font-heading, Jakarta, sans-serif);
+}
+
+.emma-agent-mini-cards {
+  display: grid;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.emma-agent-mini-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 92%);
+  border: 1px solid rgb(15 23 42 / 9%);
+}
+
+.emma-agent-mini-card img {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  object-fit: contain;
+  background: #f8f7ff;
+  flex: none;
+}
+
+.emma-agent-mini-card__copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.emma-agent-mini-card__copy strong,
+.emma-agent-mini-card__copy small {
+  display: block;
+}
+
+.emma-agent-mini-card__copy strong {
+  color: var(--ink, #0f172a);
+  font: 700 11px/1.2 var(--font-heading, Jakarta, sans-serif);
+}
+
+.emma-agent-mini-card__copy small {
+  color: var(--muted, #64748b);
+  font: 500 10px/1.2 var(--font-body, Inter, sans-serif);
+  margin-top: 1px;
+}
+
+.emma-agent-mini-card__tag {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #065f46;
+  font: 600 9.5px/1.2 var(--font-heading, Jakarta, sans-serif);
+  white-space: nowrap;
+}
+
+.emma-agent-followup {
+  margin: 6px 0 0;
+  color: var(--body, #475569);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.emma-agent-try-link {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  text-decoration: none;
+  color: var(--body, #475569) !important;
+  cursor: pointer;
+}
+
+.emma-agent-try-link strong {
+  color: var(--ink, #0f172a);
+  font: 700 11.5px/1 var(--font-heading, Jakarta, sans-serif);
+  white-space: nowrap;
+}
+
+/* 4. AI Webstore Suite (/ai-webstore-suite) Bright #F8F7FF Showroom Hero & Emma */
+#root:has(.webstore2-page) .is-homepage-overlay :is(.antbuildz-industries-menu__trigger, .bright-nav-product-link, .bright-nav-sign-in, .antbuildz-menu-trigger) {
+  color: var(--ink) !important;
+  text-shadow: none !important;
+}
+
+#root:has(.webstore2-page) .is-homepage-overlay .antbuildz-menu-trigger {
+  background: var(--clean) !important;
+  border: 1px solid var(--line) !important;
+}
+
+#root .webstore2-page > section:first-of-type {
+  background-color: #f8f7ff !important;
+  background-image:
+    linear-gradient(180deg, rgb(248 247 255 / 92%) 0%, rgb(248 247 255 / 58%) 26%, rgb(248 247 255 / 18%) 56%, rgb(248 247 255 / 94%) 100%),
+    radial-gradient(62% 48% at 50% 26%, rgb(248 247 255 / 80%) 0%, rgb(248 247 255 / 42%) 56%, transparent 100%),
+    url('/images/emma/webstore-hero-showroom.jpg') !important;
+  background-position: center, center, center top !important;
+  background-size: cover, cover, cover !important;
+  background-repeat: no-repeat !important;
+}
+
+#root .webstore2-page > section:first-of-type .ws2-hero-shell > .mkt-section-eyebrow {
+  color: var(--red, #e3180a) !important;
+  -webkit-text-fill-color: var(--red, #e3180a) !important;
+  text-shadow: none !important;
+}
+
+#root .webstore2-page > section:first-of-type .ws2-hero-shell > .ws2-hero-title,
+#root .webstore2-page > section:first-of-type .ws2-hero-shell .ws2-hero-title .mkt-gradient-text {
+  color: var(--ink, #0f172a) !important;
+  -webkit-text-fill-color: var(--ink, #0f172a) !important;
+  text-shadow: none !important;
+}
+
+#root .webstore2-page > section:first-of-type .ws2-hero-shell > :is(.ws2-hero-desc, .antbuildz-webstore-plan-note) {
+  color: var(--body, #475569) !important;
+  -webkit-text-fill-color: var(--body, #475569) !important;
+  text-shadow: none !important;
+}
+
+.emma-webstore-story-host {
+  position: relative;
+}
+
+.emma-grounded[data-emma-placement="webstore-hero"] {
+  --emma-width: clamp(134px, 11.4vw, 162px);
+  position: absolute;
+  z-index: 25;
+  left: -34px;
+  bottom: -22px;
+}
+
+.emma-stage-pill {
+  position: absolute;
+  left: calc(100% - 14px);
+  bottom: 24px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  white-space: nowrap;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 95%);
+  border: 1px solid rgb(255 197 1 / 55%);
+  box-shadow: 0 10px 24px -8px rgb(15 23 42 / 34%);
+  color: var(--ink, #0f172a);
+  font: 600 12px/1.2 var(--font-heading, Jakarta, sans-serif);
+  letter-spacing: -0.01em;
+}
+
+.emma-stage-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffc501;
+  box-shadow: 0 0 0 3px rgb(255 197 1 / 28%);
+  flex: none;
+}
+
+/* 5. Closing CTA Boxes Before Footer (Calm Enlarged Upper-Body Variety) */
+#root #meet-aria.antbuildz-inventory-agent-card .aria-sales-agent-cta__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 36%);
+  align-items: center;
+  gap: 5%;
+  padding: clamp(34px, 5vw, 72px);
+  min-height: 0;
+  background: radial-gradient(circle at 82% 55%, #fff2cc 0%, #fffaf1 52%, #ffffff 100%) !important;
+  border: 1px solid rgb(255 197 1 / 38%) !important;
+  overflow: hidden;
+}
+
+#root #meet-aria.antbuildz-inventory-agent-card .aria-sales-agent-cta__panel::after,
+#root #meet-aria.antbuildz-inventory-agent-card .aria-sales-agent-cta__background,
+#root #meet-aria .aria-sales-agent-cta__name {
+  display: none;
+}
+
+#root #meet-aria.antbuildz-inventory-agent-card .aria-sales-agent-cta__copy {
+  grid-area: 1/1;
+  width: auto;
+  max-width: 100%;
+  padding: 0;
+}
+
+#root #meet-aria.antbuildz-inventory-agent-card h2 {
+  width: auto !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  text-wrap: balance;
+}
+
+.emma-grounded[data-emma-placement="inventory"] {
+  --emma-width: clamp(238px, 23vw, 312px);
+  grid-area: 1 / 2;
+  align-self: end;
+  justify-self: center;
+  margin-bottom: calc(-1 * clamp(34px, 5vw, 72px) - 86px);
+}
+
+#root [data-antbuildz-sales-agent] .antbuildz-sales-agent-cta-media.emma-agent-closing-stage {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 46% 52%, rgb(255 255 255 / 88%) 0%, rgb(241 239 248 / 82%) 56%, rgb(232 229 246 / 92%) 100%),
+    #f1eff8 !important;
+}
+
+#root [data-antbuildz-sales-agent] .antbuildz-sales-agent-cta-media.emma-agent-closing-stage > img.emma-agent-closing-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.2;
+  filter: saturate(0.72) contrast(0.95) blur(1.5px);
+}
+
+#root [data-antbuildz-sales-agent] .antbuildz-sales-agent-cta-media.emma-agent-closing-stage > .emma-grounded[data-emma-placement="agent-closing"] {
+  --emma-width: clamp(288px, 26vw, 368px);
+  position: relative;
+  z-index: 2;
+  margin-right: clamp(20px, 4vw, 60px);
+  margin-bottom: -94px;
+}
+
+#root [data-antbuildz-sales-agent] .antbuildz-sales-agent-cta-media.emma-agent-closing-stage > .emma-grounded img {
+  width: 100% !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
+
+#root .webstore2-page section:has(> [data-emma-placement="webstore-closing"]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 38%);
+  align-items: center;
+  column-gap: clamp(20px, 4vw, 56px);
+  background-color: #faf8ff !important;
+  background-image:
+    radial-gradient(circle at 82% 52%, rgb(255 245 212 / 82%) 0%, transparent 48%),
+    linear-gradient(135deg, #ffffff 0%, #f4f1ff 65%, #fff9eb 100%) !important;
+  border-color: rgb(124 58 237 / 18%) !important;
+}
+
+#root .webstore2-page section:has(> [data-emma-placement="webstore-closing"]) > .max-w-6xl {
+  grid-area: 1 / 1;
+}
+
+#root .webstore2-page section > .emma-grounded[data-emma-placement="webstore-closing"] {
+  --emma-width: clamp(240px, 23vw, 308px);
+  display: block !important;
+  grid-area: 1 / 2;
+  align-self: end;
+  justify-self: center;
+  margin-bottom: calc(-1 * clamp(36px, 5vw, 62px) - 82px);
+}
+
+/* Floating Accents */
+.emma-box-accents {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.emma-float-chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  white-space: nowrap;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 96%);
+  border: 1px solid rgb(15 23 42 / 9%);
+  box-shadow: 0 10px 24px -10px rgb(15 23 42 / 22%);
+  color: var(--ink, #0f172a);
+  font: 600 12px/1.2 var(--font-heading, Jakarta, sans-serif);
+}
+
+.emma-chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+}
+.emma-chip-dot.is-gold { background: #ffc501; }
+.emma-chip-dot.is-green { background: #10b981; }
+.emma-chip-dot.is-blue { background: #3b82f6; }
+
+.emma-box-accents--inventory .emma-float-chip.is-top { top: -22px; right: -42px; }
+.emma-box-accents--inventory .emma-float-chip.is-bottom { bottom: 118px; left: -94px; }
+.emma-box-accents--agent .emma-float-chip.is-top { top: -16px; left: -76px; }
+.emma-box-accents--agent .emma-float-chip.is-bottom { bottom: 114px; right: -82px; }
+
+.emma-mini-card {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 11px 6px 7px;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 97%);
+  border: 1px solid rgb(124 58 237 / 14%);
+  box-shadow: 0 12px 26px -12px rgb(15 23 42 / 26%);
+  color: var(--ink, #0f172a);
+  text-align: left;
+}
+
+.emma-mini-card img {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 8px;
+  object-fit: contain;
+  background: #f8f7ff;
+  flex: none;
+}
+
+.emma-mini-card strong,
+.emma-mini-card small {
+  display: block;
+  white-space: nowrap;
+}
+
+.emma-mini-card strong { font: 700 11px/1.2 var(--font-heading, Jakarta, sans-serif); }
+.emma-mini-card small { font: 500 10px/1.2 var(--font-body, Inter, sans-serif); color: var(--muted, #64748b); margin-top: 2px; }
+
+.emma-box-accents--webstore .emma-mini-card.is-top { top: 6px; left: -116px; }
+.emma-box-accents--webstore .emma-mini-card.is-bottom { bottom: 92px; left: -186px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  #root .webstore2-page [data-emma-highlight] img.antbuildz-emma-portrait[alt="Emma, AI Sales Agent"] {
+    animation: emma-portrait-highlight .72s ease-out 1;
+  }
+}
+
+@keyframes emma-portrait-highlight {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  38% { box-shadow: 0 0 0 4px rgb(255 197 1 / 56%); }
+}
+
+/* 6. Responsive Breakpoints */
+@media (max-width: 1279px) {
+  .emma-grounded[data-emma-placement="webstore-hero"] {
+    --emma-width: 118px;
+    left: 12px;
+    bottom: -10px;
+  }
+}
+
+@media (max-width: 1179px) {
+  #root.antbuildz-ai-home .ai-marketplace-hero-stage {
+    --emma-space: 70px;
+    box-sizing: content-box;
+    padding-bottom: var(--emma-space);
+    overflow: hidden;
+  }
+  #root.antbuildz-ai-home .ai-marketplace-hero-stage > .ai-marketplace-hero { overflow: visible; }
+  #root.antbuildz-ai-home .ai-marketplace-hero-overlay { bottom: calc(-1 * var(--emma-space)); height: auto; }
+  #root.antbuildz-ai-home .home-boomlift-floating.is-centre { translate: 0 52px; }
+
+  .emma-grounded[data-emma-placement="home-hero"] { --emma-width: 102px; translate: -86% 14%; }
+  .emma-grounded[data-emma-placement="inventory"] { --emma-width: 248px; margin-bottom: calc(-1 * clamp(34px, 5vw, 72px) - 72px); }
+  #root [data-antbuildz-sales-agent] .antbuildz-sales-agent-cta-media.emma-agent-closing-stage > .emma-grounded[data-emma-placement="agent-closing"] {
+    --emma-width: 294px;
+    margin-bottom: -76px;
+  }
+  #root .webstore2-page section > .emma-grounded[data-emma-placement="webstore-closing"] {
+    --emma-width: 242px;
+    margin-bottom: calc(-1 * clamp(36px, 5vw, 62px) - 68px);
+  }
+  .emma-box-accents--inventory .emma-float-chip.is-top { top: -26px; right: -8px; }
+  .emma-box-accents--inventory .emma-float-chip.is-bottom { bottom: 102px; left: -66px; }
+  .emma-box-accents--agent .emma-float-chip.is-top { top: -24px; left: -24px; }
+  .emma-box-accents--agent .emma-float-chip.is-bottom { bottom: 92px; right: -26px; }
+  .emma-box-accents--webstore .emma-mini-card.is-top { top: -18px; left: -74px; }
+  .emma-box-accents--webstore .emma-mini-card.is-bottom { bottom: 86px; left: -142px; }
+}
+
+@media (max-width: 980px) {
+  .emma-brand-control-host {
+    order: 2;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 12px;
+  }
+  .emma-brand-control-note {
+    text-align: left;
+    border-radius: 16px;
+  }
+
+  #root [data-antbuildz-sales-agent] .bright-hero-mockup-right:has(> .emma-grounded) {
+    margin-bottom: 134px !important;
+  }
+  #root [data-antbuildz-sales-agent] .bright-hero-mockup-right > .emma-grounded[data-emma-placement="agent-hero"] {
+    --emma-width: 112px;
+    top: calc(100% + 8px);
+    bottom: auto;
+    right: auto;
+    left: 10px;
+  }
+  #root [data-antbuildz-sales-agent] .antbuildz-sales-agent-cta-media.emma-agent-closing-stage {
+    min-height: 256px;
+    padding: 24px 20px 0;
+    align-items: flex-end;
+  }
+  #root [data-antbuildz-sales-agent] .antbuildz-sales-agent-cta-media.emma-agent-closing-stage > .emma-grounded[data-emma-placement="agent-closing"] {
+    --emma-width: 268px;
+    margin-right: 0;
+    margin-bottom: -66px;
+  }
+}
+
+@media (max-width: 979px) {
+  /* Allow Webstore hero & storyboard to breathe below headline + Emma mascot on tablet & mobile */
+  #root .webstore2-page > section:first-of-type {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    padding-bottom: 52px !important;
+  }
+  #root .webstore2-page > section:first-of-type .ws2-hero-shell {
+    height: auto !important;
+  }
+  #root .webstore2-page > section:first-of-type [class*="mount_"],
+  #root .webstore2-page > section:first-of-type [class*="story_"],
+  #root .webstore2-page > section:first-of-type [class*="glassFrame_"] {
+    height: auto !important;
+    flex: none !important;
+    overflow: visible !important;
+  }
+  #root .webstore2-page > section:first-of-type [class*="canvasViewport_"] {
+    flex: none !important;
+    height: 430px !important;
+  }
+  #root .webstore2-page > section:first-of-type [data-stage="1"] [class*="canvasViewport_"] {
+    height: 460px !important;
+  }
+  #root .webstore2-page > section:first-of-type [data-stage="2"] [class*="canvasViewport_"] {
+    height: 490px !important;
+  }
+  .emma-grounded[data-emma-placement="webstore-hero"] {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    margin: 18px auto 0;
+    --emma-width: 118px;
+  }
+  .emma-stage-pill {
+    left: calc(100% - 8px);
+    bottom: 22px;
+  }
+}
+
+@media (max-width: 767px) {
+  #root.antbuildz-ai-home .ai-marketplace-hero-stage { --emma-space: 148px; }
+  #root.antbuildz-ai-home .ai-marketplace-hero-overlay {
+    background-image:
+      linear-gradient(180deg, rgb(248 247 255 / 97%) 0%, rgb(248 247 255 / 93%) 48%, rgb(248 247 255 / 72%) 78%, rgb(248 247 255 / 92%) 100%),
+      url('/images/solution-rental.jpg');
+    background-size: cover, cover;
+    background-position: center, 68% bottom;
+  }
+  .emma-greeting { padding-left: 4px; font-size: 14px; }
+  .emma-webstore-dna { padding: 9px 12px; gap: 6px; font-size: 11px; }
+  .emma-webstore-dna__label { display: none; }
+
+  #root #meet-aria.antbuildz-inventory-agent-card .aria-sales-agent-cta__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 28px 20px;
+  }
+  #root #meet-aria.antbuildz-inventory-agent-card .aria-sales-agent-cta__copy { text-align: center; }
+  #root #meet-aria.antbuildz-inventory-agent-card .aria-sales-agent-cta__copy p { text-align: center !important; text-wrap: pretty; }
+
+  .emma-grounded[data-emma-placement="home-hero"] { --emma-width: 92px; translate: -4% 98%; }
+  .emma-grounded[data-emma-placement="inventory"] {
+    --emma-width: 224px;
+    align-self: center;
+    margin-top: 6px;
+    margin-bottom: -78px;
+  }
+  .emma-box-accents { display: none; }
+
+  #root [data-antbuildz-sales-agent] .antbuildz-sales-agent-cta-media.emma-agent-closing-stage {
+    min-height: 215px;
+    padding: 20px 16px 0;
+  }
+  #root [data-antbuildz-sales-agent] .antbuildz-sales-agent-cta-media.emma-agent-closing-stage > .emma-grounded[data-emma-placement="agent-closing"] {
+    --emma-width: 236px;
+    margin-bottom: -58px;
+  }
+
+  #root .webstore2-page > section:first-of-type {
+    background-image:
+      linear-gradient(180deg, rgb(248 247 255 / 95%) 0%, rgb(248 247 255 / 82%) 42%, rgb(248 247 255 / 56%) 74%, rgb(248 247 255 / 96%) 100%),
+      url('/images/emma/webstore-hero-showroom.jpg') !important;
+    background-position: center, center top !important;
+  }
+
+  #root .webstore2-page section:has(> [data-emma-placement="webstore-closing"]) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 24px;
+  }
+  #root .webstore2-page section:has(> [data-emma-placement="webstore-closing"]) > .max-w-6xl {
+    grid-area: 1 / 1;
+    margin-top: 0 !important;
+  }
+  #root .webstore2-page section > .emma-grounded[data-emma-placement="webstore-closing"] {
+    --emma-width: 220px;
+    grid-area: 2 / 1;
+    align-self: center;
+    margin-top: 4px;
+    margin-bottom: calc(-1 * clamp(36px, 5vw, 62px) - 78px);
+  }
+  .emma-stage-pill {
+    left: 50%;
+    bottom: -26px;
+    transform: translateX(-50%);
+  }
+  .emma-grounded[data-emma-placement="webstore-hero"] {
+    margin-bottom: 28px;
+  }
+}
+
+@media (max-width: 767px) and (max-height: 640px) {
+  #root.antbuildz-ai-home .ai-marketplace-hero-stage { --emma-space: 192px; }
+}

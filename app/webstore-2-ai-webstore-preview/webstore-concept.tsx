@@ -4,6 +4,8 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { OriginalAntbuildzApp } from '../original-antbuildz-app';
 import { EmmaAvatar } from '../emma-avatar';
+import { FlagshipWebstoreEmma } from '../flagship-emma';
+import '../flagship-emma.css';
 import { correctWebstoreCopy } from '../../lib/ai-webstore-copy';
 import { removeHeadingFullStops } from '../../lib/title-punctuation';
 import { CHAT_TURNS, DEMO_PRODUCTS, INVENTORY_PRODUCTS, INVENTORY_FIELDS, STORY_STAGES, advanceStoryTime, getStoryFrame, productDemoPath } from './storyboard';
@@ -374,5 +376,5 @@ export function WebstoreConceptPage() {
     };
   }, []);
 
-  return <><OriginalAntbuildzApp className={styles.conceptPage} />{mount && createPortal(<ListingStory />, mount)}</>;
+  return <><OriginalAntbuildzApp className={styles.conceptPage} /><FlagshipWebstoreEmma />{mount && createPortal(<ListingStory />, mount)}</>;
 }

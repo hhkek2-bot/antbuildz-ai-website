@@ -5356,17 +5356,47 @@ blockquote { margin: 0; padding: 28px; border-left: 5px solid var(--yellow); bor
 }
 
 /* Shared Emma identity; preserve each host's existing avatar dimensions. */
-.antbuildz-original-root img.antbuildz-emma-portrait {
+:root {
+  --emma-portrait: url('/images/emma/emma-approved-portrait.webp');
+}
+.antbuildz-original-root :is(img.antbuildz-emma-portrait, img[src$="/emma-sales-agent.jpg"]),
+[data-antbuildz-ai-open] img {
+  content: var(--emma-portrait);
   object-fit: cover;
-  object-position: 50% 22%;
+  object-position: center;
+  border-radius: 50%;
 }
 .antbuildz-original-root .dt-chat-avatar.antbuildz-emma-initials {
   background-image: var(--emma-portrait);
   background-size: cover;
-  background-position: 50% 22%;
+  background-position: center;
   color: transparent;
   font-size: 0;
   overflow: hidden;
+}
+.antbuildz-original-root .si-solution-hero-chat__bubble--agent,
+.antbuildz-original-root .si-solution-hero-chat__desktop article[data-antbuildz-emma-avatar="true"] {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.antbuildz-original-root .si-solution-hero-chat__desktop article[data-antbuildz-emma-avatar="true"]::before {
+  content: '';
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  flex: none;
+  margin-top: 1px;
+  background: var(--emma-portrait) center / cover no-repeat;
+  box-shadow: 0 2px 6px rgb(15 23 42 / 14%);
+}
+.antbuildz-original-root .si-solution-hero-chat__avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  flex: none;
+  margin-top: 1px;
+  box-shadow: 0 2px 6px rgb(15 23 42 / 14%);
 }
 
 @media (max-width: 767px) {

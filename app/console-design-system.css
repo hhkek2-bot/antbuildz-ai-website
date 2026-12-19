@@ -57,6 +57,20 @@
   font-size: var(--console-type-body);
   font-weight: 600;
 }
+#root [data-console-system] .console-brand-wordmark {
+  --antbuildz-wordmark-height: 20px;
+  gap: 0;
+}
+#root [data-console-system] .console-agent-avatar {
+  background: #fff8e4;
+}
+#root [data-console-system] .console-agent-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
 #root [data-console-system] .bright-topbar h1 {
   font-size: var(--console-type-heading);
   font-weight: 700;

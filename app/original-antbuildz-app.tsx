@@ -2178,8 +2178,8 @@ const HOME_AGENT_CARD_ORIGINAL = {
 } as const;
 
 const HOME_AGENT_CARD_INVENTORY = {
-  image: '/images/emma-inventory-tablet-v1.png',
-  imageAlt: 'Emma checking approved industrial product inventory on a tablet',
+  image: '/images/emma/emma-action-read.webp',
+  imageAlt: 'Emma reading a product catalogue to check specifications and inventory',
   eyebrow: null,
   title: 'An AI Agent That Understands Your Inventory',
   description: 'With connected inventory data, it helps customers compare products, check availability and enquire to buy or rent.',
@@ -2413,7 +2413,7 @@ function correctPricingSupportingCopy(root: HTMLElement, agentSection: HTMLEleme
       if (!pack) return;
       const cells = row.querySelectorAll('td');
       setPricingText(cells[0], `${pack.sessions} conversations`);
-      setPricingText(cells[1], `US$${formatUsdAmount(pack.usd)}`);
+      setPricingText(cells[1], `$${formatUsdAmount(pack.usd)}`);
     });
   }
 
@@ -2592,7 +2592,7 @@ function correctPricing(root: HTMLElement) {
       const monthlyEquivalent = billingCycle === 'annual'
         ? getAnnualMonthlyUsd(plan.monthlyUsd)
         : plan.monthlyUsd;
-      setPricingText(price, `US$${formatUsdAmount(monthlyEquivalent)}`);
+      setPricingText(price, `$${formatUsdAmount(monthlyEquivalent)}`);
       if (period) {
         period.hidden = false;
         setPricingText(period, '/mo');
@@ -2603,7 +2603,7 @@ function correctPricing(root: HTMLElement) {
           const annualTotal = monthlyEquivalent * 12;
           setPricingText(
             annualNote,
-            `US$${formatUsdAmount(annualTotal)} billed annually · Save 20%`,
+            `$${formatUsdAmount(annualTotal)} billed annually · Save 20%`,
           );
         }
       }

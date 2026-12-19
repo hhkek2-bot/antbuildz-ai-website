@@ -5,6 +5,8 @@ import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import { IntroVideo } from './features/conversational-experience/intro-video';
 import { OriginalAntbuildzApp } from './original-antbuildz-app';
+import { FlagshipAgentEmma } from './flagship-emma';
+import './flagship-emma.css';
 import styles from './ai-sales-agent-global-reach.module.css';
 
 const LANGUAGES = [
@@ -99,5 +101,5 @@ export function AiSalesAgentPage() {
     };
   }, []);
 
-  return <><OriginalAntbuildzApp />{mount && createPortal(<AiSalesAgentGlobalReach />, mount)}{videoMount && createPortal(<IntroVideo />, videoMount)}</>;
+  return <><OriginalAntbuildzApp /><FlagshipAgentEmma />{mount && createPortal(<AiSalesAgentGlobalReach />, mount)}{videoMount && createPortal(<IntroVideo />, videoMount)}</>;
 }

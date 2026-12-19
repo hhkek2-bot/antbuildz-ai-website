@@ -669,10 +669,13 @@ export function AgentPreview() {
                 aria-label="Conversation history"
                 aria-live="polite"
               >
-                <p className={s.agentText}>
-                  I’ve read your {readyCount === 1 ? 'source' : 'sources'}. What would you like to know about
-                  your products or specifications?
-                </p>
+                <div className={s.agentRow}>
+                  <EmmaAvatar size={24} decorative className={s.bubbleAvatar} />
+                  <p className={s.agentText}>
+                    I’ve read your {readyCount === 1 ? 'source' : 'sources'}. What would you like to know about
+                    your products or specifications?
+                  </p>
+                </div>
                 {!view.turns.length && (
                   <div className={s.suggestions}>
                     <strong>Try a customer question</strong>
@@ -702,7 +705,10 @@ export function AgentPreview() {
                 {view.turns.map((turn) => (
                   <div key={turn.id} className={s.exchange}>
                     <p className={s.customer}>{turn.question}</p>
-                    <p className={s.agentText}>{turn.reply}</p>
+                    <div className={s.agentRow}>
+                      <EmmaAvatar size={24} decorative className={s.bubbleAvatar} />
+                      <p className={s.agentText}>{turn.reply}</p>
+                    </div>
                     {turn.citations.map((c) => (
                       <Evidence key={c.id} citation={c} token={token} report={setError} />
                     ))}

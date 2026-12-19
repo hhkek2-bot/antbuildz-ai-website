@@ -1,5 +1,63 @@
 # Antbuildz.AI Page Register
 
+## UI polish & Emma v1.1 animation lock (`8082` + `8081`) · 19 December 2026
+
+Refined the shared flagship UI (`app/flagship-emma.css`) and hero Emma animations (`public/images/emma/` + `preview/emma/assets/`) powering both `localhost:8082` and `localhost:8081`:
+
+- **100% `v1.1` Anatomical Lock Across All 3 Animated Hero WebPs:** Rebuilt `emma-hero-agent-anim.webp` strictly from grounded, low-antenna frames (`[0..3] + reversed(40..63) + hold + [40..63]`) and `emma-hero-webstore-anim.webp` from mirrored `0..21` wave frames of `emma-hero-home-anim.webp` (plus matching static posters), eliminating mid-loop rabbit-stalk antennae, mid-air hops, and thumb notches.
+- **Mobile `/ai-webstore-suite` Storyboard Height Fix:** Overrode the fixed `100svh` hero lock below `980px` in `app/flagship-emma.css` so the `.canvasViewport` renders at `430px–490px` instead of collapsing to `29px` behind the added plan note and hero Emma placement.
+- **`/ai-agent` Interactive Phone Mockup Fit (Desktop & Mobile):** Overrode `.bright-hero-mockup-right` / `.bright-chat-mockup` fixed heights for `.emma-agent-interactive-demo` so all three B2B tabs (`Pump Sizing`, `Parts Fitment`, `Business Rules`) render completely with `0px` scroll clipping on `1440×900` and `390×844`, keeping mobile hero Emma cleanly positioned `8px` below the phone card.
+
+## Site-wide Emma Consistency Kit (v1.1) promotion & brand audit · 19 December 2026
+
+Promoted the approved Emma mascot architecture cleanly into `app/` and `lib/` for
+the main site (`localhost:8081`, verified via `vinext build`), keeping the
+read-only reference untouched and leaving minified bundles unedited:
+
+- **Wordmark & Favicon Lock:** Pure `antbuildz.ai` wordmark and compact `ai`
+  favicon preserved across header, footer, legal, pricing, account, and Console
+  pages without embedding Emma inside any logo or wordmark.
+- **Stock Woman Removal & Small Emma Chat Avatar:** Replaced all legacy
+  `/images/emma-sales-agent.jpg`, `/images/emma-industrial-sales-consultation-v2.*`,
+  `/images/inventory-ai-sales-agent-card-v2.png`, `/images/emma-inventory-tablet-v1.png`,
+  `/images/emma-webstore-catalogue-scan-v1.jpg`, and
+  `/images/conversational-experience/start-trial-emma-industrial-consultation.jpg`
+  references with `EMMA_PORTRAIT_SRC` (`/images/emma/emma-approved-portrait.webp`)
+  across `lib/agent-identity.ts`, `app/home-graphics.tsx`,
+  `app/features/conversational-experience/experience-media.tsx`,
+  `app/conversational-experience/page.tsx`, `app/try-agent/preview.tsx`,
+  `app/webstore-2-ai-webstore-preview/webstore-concept.module.css`,
+  `lib/ai-sales-agent-copy.ts`, and `app/original-antbuildz-app.tsx`, plus
+  embedded Who We Serve hero agent bubbles (`.si-solution-hero-chat`).
+- **3-Flagship Full-Body Emma Scope (`/`, `/ai-agent`, `/ai-webstore-suite`):**
+  Mounted `FlagshipHomeEmma`, `FlagshipAgentEmma`, and `FlagshipWebstoreEmma`
+  (`app/flagship-emma.tsx`, `app/flagship-emma.css`) strictly on the 3 flagship
+  pages using calm/helpful poses only (`read`, `present`, `tablet`, animated Flow
+  hero WebPs with sole-locked neutral shadows), with zero circular badges in
+  `<h1>` headlines and zero `emma-action-laugh.webp`. Full-body plush Emma is
+  excluded from `/pricing`, `/book-a-demo`, `/signup`, `/ai-roles/*`,
+  `/industries/*`, `/help/ai`, `/resources`, and `/about`.
+  - `/` keeps the bright `#F8F7FF` hero over `/images/solution-rental.jpg` and
+    the 1-line `Webstore Discovery · Google & AI Search · /products/jlg-1250ajp` bar.
+  - `/ai-agent` retains the 1-line brand clarity pill, below-the-fold `IntroVideo`
+    clearance (`ANTBUILDZ-PRESENTER-01` corporate video kept separate), and an
+    interactive B2B phone demo (`Pump Sizing`, `Parts Fitment`, `Business Rules`)
+    eliminating duplicate Tuas boom-lift rental chat.
+  - `/ai-webstore-suite` pairs the bright `#F8F7FF` showroom hero
+    (`webstore-hero-showroom.jpg`) and dark navy typography with animated Emma
+    and the enlarged `emma-action-tablet.webp` closing CTA.
+- **Console & Pricing Audit Fixes:** Replaced `Emma Tomato` + orange emoji
+  circle with `Emma` + approved portrait and fixed the `antbuildz.com` sidebar
+  brand leak to `antbuildz.ai` (`app/console-design-system.ts`). Removed all
+  `US$` prefixes on `/pricing` (`$49`, `$149`, `$299`, `$39`, `$119`, `$239`,
+  annual totals, and conversation credit packs).
+
+Verified across `/`, `/ai-agent`, `/ai-webstore-suite`, `/try-agent`,
+`/ai-agent-console`, `/pricing`, `/book-a-demo`, `/rental-businesses`, and
+`/conversational-experience` in headless Chromium at 1440×900 and 390×844:
+zero horizontal overflow, zero broken visible images, zero legacy stock-woman
+references, focused ESLint clean, and `vinext build` passing.
+
 ## Emma public page preview · 19 December 2026
 
 Run `node preview/emma/start.mjs` alongside the original site on port 8081.

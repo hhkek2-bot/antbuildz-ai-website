@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- Local images inside labelled static conversation illustrations. */
 import type { ReactNode } from 'react';
+import { EMMA_PORTRAIT_SRC } from '@/lib/agent-identity';
 import styles from './experience.module.css';
 
 type DemonstrationId = 'technical-comparison' | 'visual-references' | 'product-recommendations' | 'structured-explanations' | 'interactive-actions';
@@ -51,7 +52,7 @@ function ExternalArrow() {
 function PhoneHeader() {
   return <>
     <div className={styles.phoneHeader}>
-      <img src="/images/emma-sales-agent.jpg" alt="" width="38" height="38" />
+      <img src={EMMA_PORTRAIT_SRC} alt="" width="38" height="38" />
       <span><strong>Emma</strong><small>AI Sales Agent</small></span>
       <em>•••</em>
     </div>
@@ -64,7 +65,7 @@ function Message({ children, buyer = false }: { children: ReactNode; buyer?: boo
 
 function AgentIdentity() {
   return <div className={styles.agentIdentity}>
-    <img src="/images/emma-sales-agent.jpg" alt="" width="28" height="28" />
+    <img src={EMMA_PORTRAIT_SRC} alt="" width="28" height="28" />
     <span>AI</span>
   </div>;
 }

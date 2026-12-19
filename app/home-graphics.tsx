@@ -3,6 +3,8 @@
 import type { ReactNode } from 'react';
 import styles from './home-graphics.module.css';
 
+const EMMA_PORTRAIT_SRC = '/images/emma/emma-approved-portrait.webp';
+
 type IconKind = 'catalogue' | 'requirement' | 'filter' | 'review' | 'rental' | 'factory' | 'dealer' | 'maintenance' | 'tools' | 'building' | 'parts' | 'vehicle' | 'excluded' | 'shortlisted' | 'clarify';
 
 const iconPaths: Record<IconKind, ReactNode> = {
@@ -107,7 +109,7 @@ export function SelectionOverviewGraphic({ step }: { step: number }) {
     {step === 3 && <div className={styles.overviewPhoneCrop}>
       <div className={`${styles.agentPanel} ${styles.overviewPhone}`}>
         <div className={styles.agentHeader}>
-          <img src="/images/emma-sales-agent.jpg" alt="" loading="lazy" width="40" height="40" />
+          <img src={EMMA_PORTRAIT_SRC} alt="" loading="lazy" width="40" height="40" />
           <span><strong>Emma</strong><small>AI Sales Agent</small></span>
           <i aria-hidden="true" />
         </div>
@@ -187,7 +189,7 @@ export function SelectionGraphic({ step }: { step: number }) {
         </div>
       </div>
       <div className={styles.nextQuestion}>
-        <img src="/images/emma-sales-agent.jpg" alt="" loading="lazy" width="40" height="40" />
+        <img src={EMMA_PORTRAIT_SRC} alt="" loading="lazy" width="40" height="40" />
         <span><small>Emma asks next</small><strong>What lift height, load dimensions, available aisle width and hire period do you need?</strong></span>
       </div>
     </div>}
@@ -226,7 +228,7 @@ export function SelectionGraphic({ step }: { step: number }) {
     </div>}
     {step === 3 && <div className={styles.recommendScene}>
       <div className={styles.recommendPhone}>
-        <span className={styles.selectionAgent}><img src="/images/emma-sales-agent.jpg" alt="" loading="lazy" width="40" height="40" /><span><strong>Emma</strong><small>AI Sales Agent</small></span></span>
+        <span className={styles.selectionAgent}><img src={EMMA_PORTRAIT_SRC} alt="" loading="lazy" width="40" height="40" /><span><strong>Emma</strong><small>AI Sales Agent</small></span></span>
         <div className={styles.recommendBuyerMessage}>Show me the best options for a 5 t electric forklift.</div>
         <div className={styles.answerBubble}>I found one close catalogue match for review. Toyota 8FBMT50 is rated at 4,990 kg; mast, load centre and site suitability still need confirmation.</div>
         <div className={styles.recommendTable}>
@@ -251,7 +253,7 @@ export function AgentGraphic() {
     <div className={styles.agentPhoneCrop}>
       <div className={styles.agentPanel}>
         <div className={styles.agentHeader}>
-          <img src="/images/emma-sales-agent.jpg" alt="" loading="lazy" width="40" height="40" />
+          <img src={EMMA_PORTRAIT_SRC} alt="" loading="lazy" width="40" height="40" />
           <span><strong>Emma</strong><small>AI Sales Agent</small></span>
           <i aria-hidden="true" />
         </div>

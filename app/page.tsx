@@ -1,5 +1,7 @@
 import { OriginalAntbuildzApp } from './original-antbuildz-app';
 import { HomeEducation } from './home-education';
+import { FlagshipHomeEmma } from './flagship-emma';
+import './flagship-emma.css';
 import type { Metadata } from 'next';
 import { HOMEPAGE_SEO, HOMEPAGE_WEBPAGE } from '../lib/homepage-seo';
 import { SOCIAL_SHARE_IMAGE } from '../lib/social-share';
@@ -20,15 +22,16 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      <link rel="preload" as="image" href="/videos/home-hero-ai-agent-product-match-v2-poster.jpg" fetchPriority="high" />
+      <link rel="preload" as="image" href="/images/solution-rental.jpg" fetchPriority="high" />
       <script
         id="route-jsonld"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(HOMEPAGE_WEBPAGE).replace(/</g, '\\u003c') }}
       />
-      <OriginalAntbuildzApp />
+      <OriginalAntbuildzApp staticHomeHero />
       <MarketingNoScript title="Get Discovered Make Conversations Count" description="Engage customers 24/7 with an AI Agent built for complex product and service conversations. Boost product visibility across search engines and AI platforms with AI Webstore Suite." />
       <HomeEducation />
+      <FlagshipHomeEmma />
     </>
   );
 }

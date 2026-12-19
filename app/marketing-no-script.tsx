@@ -15,7 +15,7 @@ export function MarketingNoScript({ title, description, pricing = false }: { tit
     <h1>{title}</h1>
     <p>{description}</p>
     <p>Antbuildz AI helps product and service businesses guide customer conversations using approved business knowledge. AI Webstore Suite is an optional extension for product discovery and connected catalogue information.</p>
-    {pricing && <p>Agent is US$49 per month and includes 50 customer conversations. Sales is US$149 per month with 75 conversations and a sales Webstore. Rental+ is US$299 per month with 100 conversations and sales and rental Webstore capabilities.</p>}
+    {pricing && <p>Agent is $49 per month and includes 50 customer conversations. Sales is $149 per month with 75 conversations and a sales Webstore. Rental+ is $299 per month with 100 conversations and sales and rental Webstore capabilities.</p>}
     <p><a href="/ai-agent">Explore AI Agent</a>{' · '}<a href="/book-a-demo">Book a Demo</a></p>
   </main></noscript>;
 }

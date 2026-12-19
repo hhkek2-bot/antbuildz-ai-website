@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element, @next/next/no-html-link-for-pages -- Static marketing photography & native SPA navigation. */
 import type { Metadata } from 'next';
 import { PublicPageShell } from '../agreements/legal-shell';
 import { SOCIAL_SHARE_IMAGE } from '@/lib/social-share';
@@ -70,7 +71,7 @@ export default function ConversationalExperiencePage() {
 
       <section className={styles.closing}>
         <div className={`${styles.frame} ${styles.closingPanel}`}>
-          <img className={styles.closingImage} src="/images/conversational-experience/start-trial-emma-industrial-consultation.jpg" alt="Emma discussing an industrial product on a tablet with a customer in a workshop" />
+          <img className={styles.closingImage} src="/images/conversational-experience/start-trial-industrial-consultation.jpg" alt="Two industrial equipment specialists reviewing specifications on a tablet in a pump workshop" />
           <div className={styles.closingShade} aria-hidden="true" />
           <div className={styles.closingContent}>
             <h2 className={styles.closingTitle}>Build Better<br />Customer Experience</h2>

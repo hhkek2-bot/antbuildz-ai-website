@@ -347,8 +347,8 @@ export function correctSalesAgentCopy(root: HTMLElement, pathname: string) {
         media.className = 'antbuildz-sales-agent-cta-media';
 
         const image = closingCta.ownerDocument.createElement('img');
-        image.src = '/images/emma-industrial-sales-consultation-v2.jpg';
-        image.alt = 'Industrial sales specialist using product inventory on a tablet to guide a buyer';
+        image.src = '/images/solution-dealers.jpg';
+        image.alt = '';
         image.width = 1672;
         image.height = 941;
         image.loading = 'lazy';
